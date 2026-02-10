@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBH & Gebelikte Enfeksiyon — Ders Notu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --blue: #2563eb; --red: #dc2626; --green: #059669; --amber: #d97706; --purple: #7c3aed; --gray: #6b7280; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1f2937; line-height: 1.75; background: #fff; max-width: 900px; margin: 0 auto; padding: 40px 30px; font-size: 15px; }
+        h1 { font-size: 2.2rem; font-weight: 700; color: #111827; margin-bottom: 8px; border-bottom: 4px solid var(--blue); padding-bottom: 12px; }
+        h2 { font-size: 1.6rem; font-weight: 700; color: var(--blue); margin-top: 48px; margin-bottom: 16px; padding: 10px 16px; background: #eff6ff; border-left: 5px solid var(--blue); border-radius: 0 8px 8px 0; }
+        h3 { font-size: 1.25rem; font-weight: 600; color: #374151; margin-top: 28px; margin-bottom: 10px; }
+        h4 { font-size: 1.05rem; font-weight: 600; color: #4b5563; margin-top: 18px; margin-bottom: 8px; }
+        p { margin-bottom: 10px; }
+        ul, ol { margin: 8px 0 12px 24px; }
+        li { margin: 4px 0; }
+        li li { font-size: 0.95em; color: #4b5563; }
+        strong { color: #111827; }
+        em { color: #6b7280; font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.93em; }
+        th { background: var(--blue); color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+        td { padding: 9px 14px; border-bottom: 1px solid #e5e7eb; }
+        tr:hover td { background: #f9fafb; }
+        .alert { padding: 14px 18px; border-radius: 8px; margin: 14px 0; font-size: 0.95em; }
+        .alert-red { background: #fef2f2; border-left: 4px solid var(--red); }
+        .alert-green { background: #ecfdf5; border-left: 4px solid var(--green); }
+        .alert-amber { background: #fffbeb; border-left: 4px solid var(--amber); }
+        .alert-blue { background: #eff6ff; border-left: 4px solid var(--blue); }
+        .alert-purple { background: #f5f3ff; border-left: 4px solid var(--purple); }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; }
+        .badge-red { background: #fee2e2; color: var(--red); }
+        .badge-green { background: #d1fae5; color: var(--green); }
+        .badge-blue { background: #dbeafe; color: var(--blue); }
+        .badge-amber { background: #fef3c7; color: var(--amber); }
+        .badge-purple { background: #ede9fe; color: var(--purple); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 12px 0; }
+        .col-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; }
+        .col-box h4 { margin-top: 0; }
+        code { font-family: 'JetBrains Mono', monospace; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .subtitle { font-size: 1.1rem; color: var(--gray); margin-bottom: 30px; }
+        .toc { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin: 24px 0; }
+        .toc h3 { margin-top: 0; color: var(--blue); }
+        .toc ol { margin-left: 20px; }
+        .toc li { margin: 5px 0; }
+        .toc a { color: var(--blue); text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        hr { border: none; border-top: 2px solid #e5e7eb; margin: 40px 0; }
+        .page-break { page-break-before: always; }
+        @media print {
+            body { font-size: 12px; padding: 20px; max-width: 100%; }
+            h2 { font-size: 1.3rem; margin-top: 30px; break-after: avoid; }
+            h3 { break-after: avoid; }
+            .alert, .col-box, table { break-inside: avoid; }
+            .toc { break-after: always; }
+        }
+        @media (max-width: 700px) {
+            .two-col { grid-template-columns: 1fr; }
+            body { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Cinsel Yolla Bulaşan Hastalıklar &amp; Gebelikte Enfeksiyon Hastalıkları</h1>
+<p class="subtitle">İzmir Demokrasi Üniversitesi Tıp Fakültesi — Kadın Hastalıkları ve Doğum AD<br>Buca Seyfi Demirsoy EAH &bull; Uzm. Dr. Egehan Bilen &bull; 2025-2026</p>
+
+<div class="toc">
+    <h3>İçindekiler</h3>
+    <ol>
+        <li><a href="#epidemiyoloji">CYBH Epidemiyolojisi</a></li>
+        <li><a href="#siniflandirma">Sınıflandırma</a></li>
+        <li><a href="#sifiliz">Sifiliz</a></li>
+        <li><a href="#gonore">Gonore</a></li>
+        <li><a href="#klamidya">Klamidya</a></li>
+        <li><a href="#hiv">HIV / AIDS</a></li>
+        <li><a href="#hpv">HPV</a></li>
+        <li><a href="#herpes">Genital Herpes</a></li>
+        <li><a href="#candida">Vulvovajinal Kandidiyazis</a></li>
+        <li><a href="#trichomonas">Trikomoniazis</a></li>
+        <li><a href="#molluscum">Molluskum Kontagiozum</a></li>
+        <li><a href="#pid">PID &amp; Tubo-Ovaryan Apse</a></li>
+        <li><a href="#tani">CYBH Tanı Yaklaşımı</a></li>
+        <li><a href="#gebelik-giris">Gebelikte Enfeksiyon — Genel</a></li>
+        <li><a href="#torch">TORCH Enfeksiyonları</a></li>
+        <li><a href="#diger">Diğer Gebelik Enfeksiyonları</a></li>
+        <li><a href="#ilac">Gebelikte İlaç &amp; Aşı Güvenliği</a></li>
+        <li><a href="#tarama">Prenatal Enfeksiyon Tarama Özeti</a></li>
+    </ol>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="epidemiyoloji">1. CYBH Epidemiyolojisi</h2>
+
+<h3>DSÖ 2024 Verileri</h3>
+<ul>
+    <li><strong>374 milyon</strong> yeni klamidya, gonore, sifiliz, trikomonas vakası/yıl</li>
+    <li><strong>500 milyon+</strong> genital herpes (HSV-2) taşıyıcısı</li>
+    <li><strong>39 milyon</strong> HIV ile yaşayan birey</li>
+    <li><strong>296 milyon</strong> kronik Hepatit B taşıyıcısı</li>
+</ul>
+
+<div class="alert alert-red"><strong>Her gün dünyada 1 milyondan fazla yeni CYBH vakası görülmektedir.</strong></div>
+
+<h3>Yaş Dağılımı</h3>
+<p>15-24 yaş grubu tüm CYBH vakalarının <strong>yarısından fazlasını</strong> oluşturur. En yüksek oran <strong>20-24 yaş</strong> grubundadır (%35).</p>
+
+<h3>Risk Faktörleri</h3>
+<table>
+    <tr><th>Risk Faktörü</th><th>Rölatif Risk</th><th>Açıklama</th></tr>
+    <tr><td>Çoklu partner</td><td><span class="badge badge-red">3-5x</span></td><td>Risk lineer artar</td></tr>
+    <tr><td>Korunmasız ilişki</td><td><span class="badge badge-red">10-20x</span></td><td>Kondom %80-90 koruma sağlar</td></tr>
+    <tr><td>Genç yaş (15-24)</td><td><span class="badge badge-amber">2-3x</span></td><td>Biyolojik + davranışsal faktörler</td></tr>
+    <tr><td>Önceki CYBH öyküsü</td><td><span class="badge badge-amber">2-5x</span></td><td>Reenfeksiyon riski artmıştır</td></tr>
+    <tr><td>MSM (erkekle cinsel ilişkiye giren erkek)</td><td><span class="badge badge-purple">3-10x</span></td><td>Özellikle HIV ve sifiliz için yüksek</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="siniflandirma">2. Sınıflandırma</h2>
+
+<h3>A. Etiyolojik Sınıflandırma</h3>
+<table>
+    <tr><th>Kategori</th><th>Etken</th><th>Hastalık</th></tr>
+    <tr><td rowspan="3"><span class="badge badge-green">Bakteriyel</span></td><td><em>Treponema pallidum</em></td><td>Sifiliz</td></tr>
+    <tr><td><em>Neisseria gonorrhoeae</em></td><td>Gonore</td></tr>
+    <tr><td><em>Chlamydia trachomatis</em></td><td>Klamidya, LGV</td></tr>
+    <tr><td rowspan="4"><span class="badge badge-red">Viral</span></td><td>HIV-1, HIV-2</td><td>AIDS</td></tr>
+    <tr><td>HPV (6, 11, 16, 18…)</td><td>Kondilom, Servikal Ca</td></tr>
+    <tr><td>HSV-1, HSV-2</td><td>Genital Herpes</td></tr>
+    <tr><td>HBV, HCV</td><td>Viral Hepatit</td></tr>
+    <tr><td><span class="badge badge-amber">Paraziter</span></td><td><em>Trichomonas vaginalis</em></td><td>Trikomoniazis</td></tr>
+    <tr><td><span class="badge badge-purple">Fungal</span></td><td><em>Candida albicans</em></td><td>Vulvovajinal kandidiyazis</td></tr>
+</table>
+
+<h3>B. Klinik Sınıflandırma</h3>
+<div class="two-col">
+    <div class="col-box">
+        <h4 style="color: var(--red);">Ülseratif Lezyonlar</h4>
+        <ul>
+            <li>Sifiliz (ağrısız şankr)</li>
+            <li>Genital Herpes (veziküller)</li>
+            <li>Şankroid (ağrılı ülser)</li>
+            <li>LGV (lenfadenopati)</li>
+            <li>Donovanozis</li>
+        </ul>
+    </div>
+    <div class="col-box">
+        <h4 style="color: var(--green);">Non-Ülseratif</h4>
+        <ul>
+            <li>Gonore (üretrit/servisit)</li>
+            <li>Klamidya (akıntı)</li>
+            <li>Trikomoniazis (vajinit)</li>
+            <li>Kondilom (siğil)</li>
+            <li>Molluskum kontagiozum</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="sifiliz">3. Sifiliz — "Büyük Taklitçi"</h2>
+
+<h3>Etken ve Bulaş</h3>
+<ul>
+    <li><strong>Etken:</strong> <em>Treponema pallidum</em> (spiroket)</li>
+    <li><strong>Bulaş:</strong> Cinsel temas, vertikal (transplasental), kan yoluyla</li>
+    <li><strong>İnkübasyon:</strong> 10-90 gün (ortalama 21 gün)</li>
+    <li>Çoklu sistem tutulumu — birçok hastalığı taklit eder → <strong>"Büyük Taklitçi"</strong></li>
+</ul>
+
+<h3>Klinik Evreler</h3>
+<table>
+    <tr><th>Evre</th><th>Süre</th><th>Klinik Bulgular</th><th>Bulaştırıcılık</th></tr>
+    <tr><td><strong>Primer</strong></td><td>3-6 hafta</td><td>Ağrısız şankr, bölgesel LAP</td><td>Yüksek</td></tr>
+    <tr><td><strong>Sekonder</strong></td><td>6 hf — 6 ay</td><td>Palmar/plantar döküntü, kondiloma lata, mukozal plaklar</td><td>Çok yüksek</td></tr>
+    <tr><td><strong>Latent</strong></td><td>Aylar-yıllar</td><td>Asemptomatik, seroloji (+). Erken (&lt;1 yıl) vs Geç (&gt;1 yıl)</td><td>Düşük</td></tr>
+    <tr><td><strong>Tersiyer</strong></td><td>Yıllar sonra</td><td>Gom, kardiyovasküler sifiliz, nörosifiliz</td><td>Bulaştırıcı değil</td></tr>
+</table>
+
+<h3>Tanı Algoritması</h3>
+<p><strong>Tarama:</strong> RPR / VDRL (non-treponemal) → Reaktif ise → <strong>Doğrulama:</strong> FTA-ABS / TP-PA (treponemal)</p>
+<div class="alert alert-blue"><strong>Hatırla:</strong> Non-treponemal testler tedavi takibinde kullanılır. Treponemal testler ömür boyu pozitif kalır!</div>
+
+<h3>Tedavi</h3>
+<table>
+    <tr><th>Evre</th><th>1. Tercih</th><th>Penisilin Alerjisi</th></tr>
+    <tr><td>Primer / Sekonder / Erken Latent</td><td><strong>Benzatin Pen G 2.4 MU IM</strong> tek doz</td><td>Doksisiklin 100mg 2×1, 14 gün</td></tr>
+    <tr><td>Geç Latent / Tersiyer</td><td><strong>Benzatin Pen G 2.4 MU IM</strong> haftalık ×3</td><td>Doksisiklin 100mg 2×1, 28 gün</td></tr>
+    <tr><td>Nörosifiliz</td><td><strong>Kristalize Pen G 18-24 MU/gün IV</strong> 10-14 gün</td><td>Desensitizasyon + Penisilin</td></tr>
+</table>
+<div class="alert alert-amber"><strong>Jarisch-Herxheimer Reaksiyonu:</strong> Tedavi sonrası 24 saat içinde ateş, titreme → Destekleyici tedavi ile yönetilir.</div>
+
+<!-- ================================================================ -->
+<h2 id="gonore">4. Gonore</h2>
+
+<h3>Genel</h3>
+<ul>
+    <li><strong>Etken:</strong> <em>Neisseria gonorrhoeae</em> (gram-negatif diplokok)</li>
+    <li><strong>İnkübasyon:</strong> 2-5 gün</li>
+    <li>Erkeklerde: Üretrit (%90+ semptomatik) — pürülan akıntı, dizüri</li>
+    <li><strong>Kadınlarda: %50-80 asemptomatik!</strong> — Bu durum tanıyı geciktirir → PID, infertilite riski</li>
+    <li>Ekstragenital: Farenjit, proktit</li>
+    <li>Komplikasyonlar: PID, epididimit, DGI (Dissemine Gonokok İnfeksiyonu)</li>
+</ul>
+
+<h3>Tedavi (CDC 2021)</h3>
+<table>
+    <tr><th>Enfeksiyon</th><th>Tedavi</th><th>Not</th></tr>
+    <tr><td>Üretral / Servikal / Rektal</td><td><strong>Seftriakson 500mg IM tek doz</strong></td><td>+ Doksisiklin (yalnızca klamidya dışlanmamışsa)</td></tr>
+    <tr><td>Farengeal</td><td><strong>Seftriakson 500mg IM</strong> (≥150 kg ise 1g)</td><td>Oral tedavi yetersiz</td></tr>
+    <tr><td>DGI</td><td><strong>Seftriakson 1g IV/IM günlük</strong></td><td>Hastane yatışı gerekir</td></tr>
+</table>
+<div class="alert alert-red"><strong>Direnç Uyarısı:</strong> Florokinolonlar terk edilmiştir, azitromisin direnci artmaktadır. <strong>Farengeal gonorede test-of-cure (7-14 gün) gerekli!</strong></div>
+
+<!-- ================================================================ -->
+<h2 id="klamidya">5. Klamidya — "Sessiz Epidemi"</h2>
+
+<ul>
+    <li><strong>Etken:</strong> <em>Chlamydia trachomatis</em> (zorunlu hücre içi bakteri)</li>
+    <li><strong>En sık görülen bakteriyel CYBH</strong></li>
+    <li>Kadınlarda <strong>%70-80</strong>, erkeklerde <strong>%50</strong> asemptomatik</li>
+    <li>Komplikasyonlar: PID → Ektopik gebelik → İnfertilite</li>
+</ul>
+
+<h3>Tedavi</h3>
+<table>
+    <tr><th>Durum</th><th>1. Tercih</th><th>Alternatif</th></tr>
+    <tr><td>Komplike olmayan</td><td><strong>Doksisiklin 100mg 2×1, 7 gün</strong></td><td>Azitromisin 1g tek doz</td></tr>
+    <tr><td>Gebelikte</td><td><strong>Azitromisin 1g tek doz</strong></td><td>Amoksisilin 500mg 3×1, 7 gün</td></tr>
+    <tr><td>LGV</td><td><strong>Doksisiklin 100mg 2×1, 21 gün</strong></td><td>Eritromisin</td></tr>
+</table>
+<div class="alert alert-blue"><strong>Güncel:</strong> Doksisiklin artık azitromisine tercih edilmektedir (daha yüksek kür oranı).</div>
+
+<!-- ================================================================ -->
+<h2 id="hiv">6. HIV / AIDS</h2>
+
+<h3>Viroloji</h3>
+<ul>
+    <li><strong>HIV-1:</strong> Dünya genelinde yaygın | <strong>HIV-2:</strong> Batı Afrika, daha yavaş seyir</li>
+    <li><strong>Hedef:</strong> CD4+ T lenfositler</li>
+    <li>Reverse transkriptaz: RNA → DNA → Konak genomuna entegrasyon</li>
+    <li>Latent rezervuar oluşumu → Kür zorluğu</li>
+    <li>Tedavisiz: ~10 yılda AIDS</li>
+</ul>
+
+<h3>Doğal Seyir</h3>
+<p><strong>Akut</strong> (viral yük ↑↑↑, mononükleoz benzeri) → <strong>Klinik Latans</strong> (yıllar, CD4 yavaşça ↓) → <strong>AIDS</strong> (CD4 &lt;200, fırsatçı enfeksiyonlar)</p>
+
+<h3>AIDS Tanımlayıcı Hastalıklar</h3>
+<table>
+    <tr><th>Hastalık</th><th>CD4 Eşiği</th><th>Klinik İpucu</th></tr>
+    <tr><td>PCP (Pneumocystis)</td><td>&lt;200</td><td>Kuru öksürük, bilateral buzlu cam</td></tr>
+    <tr><td>Toxoplazma ensefaliti</td><td>&lt;100</td><td>Halkalı kontrast tutan lezyonlar</td></tr>
+    <tr><td>Cryptococcal menenjit</td><td>&lt;100</td><td>Baş ağrısı, yüksek BOS basıncı</td></tr>
+    <tr><td>CMV retiniti</td><td>&lt;50</td><td>"Pizza pie" retina görünümü</td></tr>
+    <tr><td>Kaposi sarkomu</td><td>Herhangi</td><td>Mor-kırmızı nodüler lezyonlar</td></tr>
+</table>
+
+<h3>Tanı</h3>
+<ol>
+    <li><strong>4. Nesil Ag/Ab Combo Test</strong> (p24 antijen + HIV-1/2 antikor) — Pencere: 2-4 hafta</li>
+    <li>Reaktif → HIV-1/HIV-2 antikor diferansiyasyon testi</li>
+    <li>Belirsiz → NAT (HIV-1 RNA)</li>
+    <li>Tanı sonrası: CD4 sayımı, viral yük, direnç testi</li>
+</ol>
+
+<h3>Antiretroviral Tedavi (ART)</h3>
+<table>
+    <tr><th>Sınıf</th><th>Örnekler</th><th>Mekanizma</th></tr>
+    <tr><td>NRTI</td><td>Tenofovir (TDF/TAF), Emtrisitabin, Lamivudin</td><td>RT inhibisyonu (nükleozid)</td></tr>
+    <tr><td>NNRTI</td><td>Efavirenz, Rilpivirin, Doravirin</td><td>RT inhibisyonu (non-nükleozid)</td></tr>
+    <tr><td>PI</td><td>Darunavir/r, Atazanavir/r</td><td>Proteaz inhibisyonu</td></tr>
+    <tr><td><strong>INSTI ⭐</strong></td><td><strong>Dolutegravir, Biktegravir</strong></td><td>İntegraz inhibisyonu</td></tr>
+</table>
+<div class="alert alert-green"><strong>Tercih edilen başlangıç:</strong> INSTI bazlı kombinasyonlar (Biktarvy, Triumeq, Dovato)</div>
+
+<h3>Korunma</h3>
+<ul>
+    <li><strong>PrEP (Pre-Exposure Profilaksi):</strong> TDF/FTC günlük veya on-demand</li>
+    <li><strong>PEP (Post-Exposure Profilaksi):</strong> 72 saat içinde başla, 28 gün sürdür</li>
+    <li><strong>U=U (Undetectable = Untransmittable):</strong> ART ile viral yük &lt;200 kopya/mL olan kişi cinsel yolla HIV bulaştırmaz</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="hpv">7. HPV (Human Papillomavirus)</h2>
+
+<div class="two-col">
+    <div class="col-box">
+        <h4 style="color: var(--green);">Düşük Riskli (Tip 6, 11)</h4>
+        <ul>
+            <li>Kondiloma akuminata (%90)</li>
+            <li>Karnabahar benzeri siğiller</li>
+            <li>Kanser riski yok</li>
+            <li>Tedavi: Kriyoterapi, TCA, Imiquimod</li>
+        </ul>
+    </div>
+    <div class="col-box">
+        <h4 style="color: var(--red);">Yüksek Riskli (Tip 16, 18…)</h4>
+        <ul>
+            <li>Genellikle asemptomatik</li>
+            <li>CIN → Servikal kanser</li>
+            <li>Anal, vulvar, orofarengeal kanser</li>
+            <li>Tarama: Pap smear + HPV DNA</li>
+        </ul>
+    </div>
+</div>
+
+<h3>HPV Aşıları</h3>
+<p><strong>9-valent Gardasil 9:</strong> Tip 6, 11, 16, 18, 31, 33, 45, 52, 58 → <strong>%90 servikal kanser koruması</strong></p>
+<ul>
+    <li>9-14 yaş: 2 doz (0, 6-12 ay)</li>
+    <li>15-26 yaş: 3 doz (0, 1-2, 6 ay)</li>
+    <li>27-45 yaş: bireysel risk değerlendirmesi ile (shared decision)</li>
+    <li>İdeal: Cinsel aktivite öncesi</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="herpes">8. Genital Herpes</h2>
+
+<ul>
+    <li><strong>Etken:</strong> HSV-1 ve HSV-2</li>
+    <li>Latent enfeksiyon: Sakral ganglionda yaşam boyu kalır</li>
+    <li>Reaktivasyon: Stres, immünsupresyon, menstruasyon</li>
+    <li><strong>Asemptomatik viral saçılımda da bulaşır!</strong></li>
+</ul>
+
+<div class="two-col">
+    <div class="col-box">
+        <h4 style="color: var(--red);">Primer Enfeksiyon</h4>
+        <ul>
+            <li>Şiddetli, sistemik semptomlar</li>
+            <li>Ateş, miyalji, halsizlik</li>
+            <li><strong>Bilateral</strong>, yaygın veziküller</li>
+            <li>Ağrılı ülserler, 2-4 hafta</li>
+        </ul>
+    </div>
+    <div class="col-box">
+        <h4 style="color: var(--green);">Rekürren Enfeksiyon</h4>
+        <ul>
+            <li>Daha hafif ve kısa</li>
+            <li>Prodrom: Yanma, kaşıntı</li>
+            <li><strong>Unilateral</strong>, lokalize</li>
+            <li>3-5 günde iyileşme, yılda 4-6 atak</li>
+        </ul>
+    </div>
+</div>
+
+<h3>Tedavi</h3>
+<p><strong>Primer:</strong> Valasiklovir 1g 2×1, 7-10 gün | <strong>Rekürren (epizodik):</strong> Valasiklovir 500mg 2×1, 5 gün | <strong>Supresif (≥6 atak/yıl):</strong> Valasiklovir 500mg-1g/gün sürekli</p>
+
+<!-- ================================================================ -->
+<h2 id="candida">9. Vulvovajinal Kandidiyazis (VVK)</h2>
+
+<ul>
+    <li><strong>Etken:</strong> <em>Candida albicans</em> (%85-90), non-albicans: <em>C. glabrata, C. tropicalis</em></li>
+    <li><strong>Predispozan:</strong> Antibiyotik kullanımı, DM, gebelik, immünsupresyon, KOK</li>
+    <li>Kadınların %75'i yaşamda en az 1 kez yaşar</li>
+</ul>
+
+<h3>Klinik</h3>
+<p><strong>Beyaz, kesekağıdı kıvamında akıntı</strong>, vulvar kaşıntı/yanma, eritem, disparoni. Vajinal pH <strong>normal (&lt;4.5)</strong>.</p>
+
+<h3>Tanı</h3>
+<p>Islak preparat + %10 KOH → psödohifler, tomurcuklanan maya. pH &lt;4.5 (BV ve trikomonasta yükselir).</p>
+
+<h3>Tedavi</h3>
+<ul>
+    <li><strong>Komplike olmayan:</strong> Flukonazol 150mg oral tek doz veya topikal klotrimazol 7 gün</li>
+    <li><strong>Rekürren VVK (≥4 atak/yıl):</strong> Flukonazol haftalık, 6 ay</li>
+    <li><strong>Gebelikte:</strong> İlk tercih topikal azoller; oral flukonazol rutin önerilmez (yüksek doz/uzun süre teratojen) → Klotrimazol ovül 7 gün</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="bv">10. Bakteriyel Vajinozis (BV)</h2>
+
+<ul>
+    <li><strong>En sık vajinit nedeni.</strong> Normal laktobasil florası azalır, <em>Gardnerella vaginalis</em> ve anaeroblar artar</li>
+    <li><strong>CYBH değildir</strong> — partner tedavisi gerekmez</li>
+    <li>Klinik: İnce, gri-beyaz, homojen, <strong>balıksı kokulu</strong> akıntı. Kaşıntı genellikle yok</li>
+</ul>
+
+<h3>Tanı — Amsel Kriterleri (≥3/4 pozitif)</h3>
+<ol>
+    <li>Homojen, ince akıntı</li>
+    <li>Vajinal pH &gt;4.5</li>
+    <li>Whiff test (+) (KOH ile balıksı koku)</li>
+    <li><strong>Clue cells</strong> (ıslak preparatta)</li>
+</ol>
+<p><em>Altın standart: Nugent skoru (gram boyama)</em></p>
+
+<h3>Tedavi</h3>
+<ul>
+    <li><strong>Metronidazol 500mg 2×1, 7 gün</strong> (oral) veya vajinal metronidazol jel 5 gün veya vajinal klindamisin krem 7 gün</li>
+    <li><strong>Gebelikte:</strong> Semptomatik BV tedavi edilmelidir — <strong>preterm doğum ve PPROM riski ↑</strong>. Metronidazol oral gebelikte güvenlidir</li>
+</ul>
+
+<div class="alert alert-blue">
+    <strong>Vajinit ayırıcı tanı:</strong><br>
+    <strong>BV:</strong> pH ↑, balıksı koku, clue cells, kaşıntı yok<br>
+    <strong>VVK:</strong> pH normal, kesekağıdı akıntı, psödohif, kaşıntı var<br>
+    <strong>Trikomonas:</strong> pH ↑, köpüklü yeşil akıntı, hareketli trikomonad
+</div>
+
+<!-- ================================================================ -->
+<h2 id="trichomonas">11. Trikomoniazis</h2>
+
+<ul>
+    <li><strong>Etken:</strong> <em>Trichomonas vaginalis</em> (protozoon)</li>
+    <li>En sık tedavi edilebilir CYBH (~156 milyon yeni vaka/yıl)</li>
+    <li>Erkeklerin çoğu asemptomatik taşıyıcı</li>
+</ul>
+
+<h3>Klinik</h3>
+<p><strong>Sarı-yeşil, köpüklü, kötü kokulu akıntı.</strong> Vulvar kaşıntı, disparoni, dizüri. <strong>"Çilek serviks"</strong> (punktat hemorajiler). Vajinal pH &gt;4.5.</p>
+
+<h3>Tanı</h3>
+<p>Islak preparat: Hareketli trikomonadlar (%60-70 sensitivite). <strong>NAAT (PCR): En duyarlı yöntem (%95+).</strong></p>
+
+<h3>Tedavi</h3>
+<ul>
+    <li><strong>Kadın:</strong> Metronidazol 500mg 2×1, 7 gün (tercih)</li>
+    <li><strong>Erkek:</strong> Metronidazol 2g tek doz (sıklıkla tercih)</li>
+    <li>Partner tedavisi <strong>zorunlu</strong></li>
+    <li><strong>Gebelikte:</strong> Metronidazol 500mg 2×1, 7 gün (tercih edilen); alternatif: 2g tek doz</li>
+</ul>
+<div class="alert alert-red">Trikomoniazis HIV bulaş riskini <strong>2-3 kat</strong> artırır!</div>
+
+<!-- ================================================================ -->
+<h2 id="molluscum">11. Molluskum Kontagiozum</h2>
+
+<ul>
+    <li><strong>Etken:</strong> Molluscipoxvirus (Poxviridae)</li>
+    <li>Bulaş: Direkt deri teması, cinsel temas, oto-inokülasyon</li>
+    <li>Erişkinde genital bölge → CYBH olarak değerlendir</li>
+</ul>
+
+<h3>Klinik</h3>
+<p><strong>Umblike (göbekli) papüller</strong> — 2-5mm, sedef beyazı, yarı saydam. Sıkıldığında beyaz peynir kıvamında materyal çıkar. İmmünsupresif hastalarda dev ve yaygın lezyonlar.</p>
+
+<h3>Tedavi</h3>
+<p>Kriyoterapi, küretaj, topikal Imiquimod %5, KOH %10. İmmünkompetan hastada spontan gerileme (6-12 ay).</p>
+
+<!-- ================================================================ -->
+<h2 id="pid">12. Pelvik İnflamatuvar Hastalık (PID) &amp; TOA</h2>
+
+<h3>Etiyoloji</h3>
+<ul>
+    <li><strong>En sık:</strong> <em>N. gonorrhoeae</em> + <em>C. trachomatis</em> (%50-65)</li>
+    <li>Anaeroblar (Bacteroides, Peptostreptococcus), Mikoplazma, E. coli</li>
+    <li>Risk faktörleri: Genç yaş, çoklu partner, RİA, önceki PID</li>
+</ul>
+
+<h3>Klinik</h3>
+<p>Alt karın ağrısı (bilateral), anormal vajinal akıntı, ateş (&gt;38.3°C), <strong>servikal hareket hassasiyeti (CMT/Chandelier sign)</strong>, adneksiyel hassasiyet.</p>
+
+<h3>Tanı Kriterleri (CDC)</h3>
+<ul>
+    <li><strong>Minimum:</strong> Uterin / adneksiyel / servikal hareket hassasiyeti</li>
+    <li><strong>Ek:</strong> Ateş, CRP/ESR yüksekliği, servikal Gonore/Klamidya (+)</li>
+    <li><strong>Kesin:</strong> Laparoskopi, endometrial biyopsi, USG/MRI</li>
+</ul>
+
+<h3>Tedavi</h3>
+<table>
+    <tr><th>Durum</th><th>Tedavi Rejimi</th></tr>
+    <tr><td><strong>Ayaktan</strong> (Hafif-Orta)</td><td>Seftriakson 500mg IM tek doz + Doksisiklin 100mg 2×1, 14 gün + Metronidazol 500mg 2×1, 14 gün (rutin eklenmesi önerilir)</td></tr>
+    <tr><td><strong>Yatarak</strong> (Ağır)</td><td>Sefoksitin 2g IV/6saat + Doksisiklin 100mg 2×1 <em>veya</em> Klindamisin + Gentamisin IV</td></tr>
+</table>
+
+<h3>Tubo-Ovaryan Apse (TOA)</h3>
+<ul>
+    <li>PID'in en ciddi komplikasyonu, polimikrobiyal</li>
+    <li>Tanı: TV-USG'de kompleks adneksiyel kitle</li>
+    <li>Tedavi: Geniş spektrumlu IV antibiyotik (%70-75 yanıt)</li>
+    <li><strong>TOA rüptürü:</strong> Acil cerrahi (mortalite %5-10)</li>
+</ul>
+
+<h3>Uzun Dönem Sonuçlar</h3>
+<div class="alert alert-red">
+    <strong>İnfertilite:</strong> 1 PID atağı → %8 | 3+ atak → %40-50<br>
+    <strong>Ektopik gebelik:</strong> 6-10× risk artışı<br>
+    <strong>Kronik pelvik ağrı:</strong> %20-30 | <strong>Tekrarlayan PID:</strong> %20-25
+</div>
+
+<!-- ================================================================ -->
+<h2 id="tani">13. CYBH Tanı Yaklaşımı</h2>
+
+<h3>5P Anamnez Mnemonik</h3>
+<table>
+    <tr><th>P</th><th>Anlamı</th><th>Sorulacak</th></tr>
+    <tr><td><strong>Partners</strong></td><td>Partnerler</td><td>Partner sayısı, cinsiyet</td></tr>
+    <tr><td><strong>Practices</strong></td><td>Pratikler</td><td>Cinsel pratik türleri</td></tr>
+    <tr><td><strong>Past STIs</strong></td><td>Önceki CYBH</td><td>Geçirilmiş CYBH öyküsü</td></tr>
+    <tr><td><strong>Pregnancy</strong></td><td>Gebelik</td><td>Gebelik planı / korunma</td></tr>
+    <tr><td><strong>Protection</strong></td><td>Korunma</td><td>Kondom / bariyer kullanımı</td></tr>
+</table>
+
+<h3>Ülseratif Lezyonlar — Ayırıcı Tanı</h3>
+<table>
+    <tr><th>Özellik</th><th>Sifiliz</th><th>Herpes</th><th>Şankroid</th></tr>
+    <tr><td>Ülser sayısı</td><td>Tek</td><td>Çok sayıda</td><td>Tek/çok</td></tr>
+    <tr><td>Ağrı</td><td><span class="badge badge-green">Ağrısız</span></td><td><span class="badge badge-red">Ağrılı</span></td><td><span class="badge badge-red">ÇOK ağrılı</span></td></tr>
+    <tr><td>Kenar</td><td>Düzenli, sert</td><td>Düzensiz</td><td>Kemirilmiş</td></tr>
+    <tr><td>Taban</td><td>Temiz</td><td>Eritematöz</td><td>Nekrotik</td></tr>
+    <tr><td>LAP</td><td>Bilateral, ağrısız</td><td>Bilateral, hassas</td><td>Unilateral, ağrılı bubo</td></tr>
+</table>
+<div class="alert alert-blue"><strong>Ağrısız ülser = Sifiliz düşün!</strong> | <strong>Ağrılı veziküller = Herpes düşün!</strong></div>
+
+<h3>Tedavi Prensipleri</h3>
+<ol>
+    <li><strong>Ampirik tedavi:</strong> Sendromik yaklaşımda sonuç beklenmeden tedavi başla</li>
+    <li><strong>Partner tedavisi:</strong> 60-90 gün içindeki tüm partnerler</li>
+    <li><strong>Koenfeksiyon taraması:</strong> Bir CYBH varsa diğerleri için de tara (özellikle HIV, Sifiliz)</li>
+    <li><strong>Test-of-cure:</strong> Farengeal gonore 7-14 gün sonra (üretral/servikal rutin gerekmez), Klamidya 3-4 hafta sonra kontrol</li>
+</ol>
+
+<hr class="page-break">
+
+<!-- ================================================================ -->
+<!-- GEBELİKTE ENFEKSİYON BÖLÜMÜ -->
+<!-- ================================================================ -->
+
+<h2 id="gebelik-giris">14. Gebelikte Enfeksiyon — Genel Bakış</h2>
+
+<h3>Neden Önemli?</h3>
+<div class="two-col">
+    <div class="col-box">
+        <h4 style="color: var(--red);">Maternal &amp; Obstetrik</h4>
+        <ul>
+            <li>Maternal morbidite/mortalite ↑</li>
+            <li>Sepsis riski</li>
+            <li>Preterm doğum, PPROM</li>
+            <li>Koryoamnionit</li>
+            <li>İntrauterin fetal ölüm</li>
+        </ul>
+    </div>
+    <div class="col-box">
+        <h4 style="color: var(--purple);">Fetal &amp; Neonatal</h4>
+        <ul>
+            <li>Konjenital anomaliler</li>
+            <li>IUGR, düşük doğum ağırlığı</li>
+            <li>Neonatal sepsis</li>
+            <li>Nörogelişimsel sekeller</li>
+        </ul>
+    </div>
+</div>
+<div class="alert alert-red"><strong>İlk trimester</strong> enfeksiyonları en ciddi fetal hasara neden olur — organogenez dönemi!</div>
+
+<h3>Fetal Enfeksiyon Bulaş Yolları</h3>
+<table>
+    <tr><th>Yol</th><th>Mekanizma</th><th>Örnek Etkenler</th></tr>
+    <tr><td><strong>Transplasental</strong></td><td>Kan yoluyla (viremi/bakteremi)</td><td>CMV, Rubella, Toxoplasma, Parvovirus B19, HIV, Sifiliz</td></tr>
+    <tr><td><strong>Asendan</strong></td><td>Vajinal yoldan yukarı</td><td>GBS, E. coli, HSV (özellikle membran rüptürü sonrası)</td></tr>
+    <tr><td><strong>İntrapartum</strong></td><td>Doğum sırasında temas</td><td>HSV, HIV, GBS, HBV</td></tr>
+    <tr><td><strong>Postpartum</strong></td><td>Emzirme ile</td><td>HIV, CMV</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="torch">15. TORCH Enfeksiyonları</h2>
+
+<table>
+    <tr><th>Harf</th><th>Etken</th></tr>
+    <tr><td><strong>T</strong></td><td><em>Toxoplasma gondii</em></td></tr>
+    <tr><td><strong>O</strong></td><td>Other — Sifiliz, Varicella, Parvovirus B19, HIV, Hepatit B, Listeria</td></tr>
+    <tr><td><strong>R</strong></td><td>Rubella (Kızamıkçık)</td></tr>
+    <tr><td><strong>C</strong></td><td>Cytomegalovirus (CMV)</td></tr>
+    <tr><td><strong>H</strong></td><td>Herpes Simplex Virus (HSV)</td></tr>
+</table>
+
+<h3>A. Toxoplasmosis</h3>
+<ul>
+    <li><strong>Etken:</strong> <em>Toxoplasma gondii</em> (protozoon)</li>
+    <li>Bulaş: Çiğ/az pişmiş et, kedi dışkısı, kontamine toprak/su</li>
+    <li>Maternal bulgular: <strong>%90 asemptomatik</strong>, gripal sendrom, LAP</li>
+</ul>
+
+<h4>Konjenital Toxoplasmosis — Klasik Triad</h4>
+<div class="alert alert-purple"><strong>1.</strong> Korioretinit &nbsp; <strong>2.</strong> İntrakranial kalsifikasyon (yaygın/diffüz) &nbsp; <strong>3.</strong> Hidrosefali</div>
+
+<h4>Trimester ve Risk</h4>
+<p><strong>1. trimester:</strong> Bulaş düşük (%15) ama şiddet yüksek | <strong>3. trimester:</strong> Bulaş yüksek (%65) ama şiddet düşük</p>
+
+<h4>Tanı</h4>
+<ul>
+    <li>Seroloji: IgM (+)/IgG (-) = akut | IgM (+)/IgG (+) = yakın zamanlı | IgM (-)/IgG (+) = geçirilmiş</li>
+    <li><strong>IgG avidite:</strong> Düşük = son 3-4 ay | Yüksek = 4+ ay önce</li>
+    <li>Amniyosentez PCR: 18. haftadan sonra</li>
+</ul>
+
+<h4>Tedavi</h4>
+<ul>
+    <li><strong>Spiramisin:</strong> Maternal-fetal geçişi azaltır (fetal enfeksiyon doğrulanana kadar)</li>
+    <li><strong>Pirimetamin + Sulfadiazin + Folinik asit:</strong> Fetal enfeksiyon doğrulandığında, 18. haftadan sonra</li>
+</ul>
+
+<h3>B. Rubella (Kızamıkçık)</h3>
+<ul>
+    <li>Togaviridae ailesi, damlacık bulaşı, inkübasyon 14-21 gün</li>
+    <li>Klinik: Makülopapüler döküntü, <strong>posterior auricular LAP</strong></li>
+</ul>
+
+<h4>Konjenital Rubella Sendromu (CRS) — Klasik Triad</h4>
+<div class="alert alert-purple"><strong>1.</strong> Sensorinöral işitme kaybı &nbsp; <strong>2.</strong> Katarakt &nbsp; <strong>3.</strong> Kardiyak defektler (PDA, pulmoner stenoz)</div>
+<p><strong>&lt;12 hafta:</strong> %80-90 konjenital enfeksiyon | 13-16 hafta: %50 | &gt;16 hafta: Çok düşük</p>
+
+<h3>C. Cytomegalovirus (CMV)</h3>
+<div class="alert alert-amber"><strong>En sık konjenital enfeksiyon etkeni!</strong> Canlı doğumların %0.5-2'si</div>
+<ul>
+    <li>Primer enfeksiyonda fetal geçiş: %30-40 | Reaktivasyon: %1-2</li>
+    <li>Konjenital CMV: <strong>%90 doğumda asemptomatik</strong></li>
+    <li>Bulgular: Hepatosplenomegali, sarılık, peteşi ("blueberry muffin"), <strong>periventriküler kalsifikasyonlar</strong>, mikrosefali</li>
+    <li>En sık uzun dönem sekel: <strong>Sensorinöral işitme kaybı</strong></li>
+</ul>
+
+<div class="alert alert-blue"><strong>Kalsifikasyon ayrımı:</strong> CMV = Periventriküler | Toxoplasma = Yaygın (diffüz)</div>
+
+<h3>D. HSV ve Gebelik</h3>
+<ul>
+    <li>Bulaş: <strong>İntrapartum %85-90</strong> (en sık), transplasental %5, postnatal %5-10</li>
+    <li>Primer enfeksiyon (3. trim): Bulaş riski %30-50 | Rekürren: %1-3</li>
+    <li>Neonatal herpes formları: SEM (deri-göz-ağız), SSS hastalığı, dissemine hastalık</li>
+</ul>
+<div class="alert alert-green"><strong>Yönetim:</strong> Aktif genital lezyonda → <strong>SEZARYEN</strong> | 36. haftadan supresif tedavi: Asiklovir veya Valasiklovir</div>
+
+<!-- ================================================================ -->
+<h2 id="diger">16. Diğer Gebelik Enfeksiyonları</h2>
+
+<h3>A. Konjenital Sifiliz</h3>
+<ul>
+    <li>Her trimesterde fetüse geçebilir. Tedavisiz gebelerde fetal geçiş: <strong>%60-100</strong></li>
+    <li>İlk prenatal vizitte tarama <strong>ZORUNLU</strong> (RPR/VDRL → TPHA/FTA-ABS)</li>
+    <li><strong>Erken konjenital:</strong> Hepatosplenomegali, döküntü, rinit (snuffles), osteokondrit</li>
+    <li><strong>Geç konjenital:</strong> Hutchinson dişleri, interstisyel keratit, sağırlık</li>
+    <li>Tedavi: <strong>Benzatin Penisilin G</strong> — Gebelikte alternatif yoktur (alerji varsa desensitizasyon)</li>
+</ul>
+
+<h3>B. Parvovirus B19</h3>
+<ul>
+    <li>Bulaş: Damlacık yoluyla | "Eritema infeksiyozum" (5. hastalık) — yüzde "tokat atılmış" eritem</li>
+    <li>Virüs fetal eritrositlere tropizm gösterir → <strong>Ciddi fetal anemi → Hidrops fetalis</strong></li>
+    <li>Risk en yüksek: 13-20. hafta</li>
+    <li>Tanı: Maternal seroloji + <strong>MCA Doppler</strong> ile fetal anemi takibi</li>
+    <li>Tedavi: Ciddi anemide <strong>intrauterin transfüzyon</strong></li>
+</ul>
+
+<h3>C. Varicella (Suçiçeği) ve Gebelik</h3>
+<ul>
+    <li><strong>Varicella pnömonisi:</strong> Gebelikte mortalite %10-20, 3. trimesterde risk en yüksek → IV Asiklovir</li>
+    <li><strong>Konjenital Varicella Sendromu (&lt;20 hafta, risk %1-2):</strong> Cilt skarları, ekstremite hipoplazisi, mikrosefali, göz anomalileri</li>
+    <li><strong>Neonatal Varicella:</strong> Doğumdan 5 gün önce — 2 gün sonra maternal enfeksiyon → %30 mortalite → VZIg + Asiklovir</li>
+    <li>Korunma: Gebelik öncesi aşılama (canlı aşı!). Temaslı seronegatif gebe → VZIg 96 saat içinde</li>
+</ul>
+
+<h3>D. İnfluenza ve Gebelik</h3>
+<ul>
+    <li>Gebeler <strong>ağır influenza için yüksek risk grubu</strong> (kardiyopulmoner değişiklikler, immünolojik adaptasyon)</li>
+    <li>Komplikasyonlar: <strong>Pnömoni, ARDS</strong>, hospitalizasyon ve mortalite oranı artmış</li>
+    <li>Fetal etkiler: Preterm doğum riski ↑, düşük doğum ağırlığı, yüksek ateşte fetal kayıp</li>
+</ul>
+<h4>Tedavi</h4>
+<ul>
+    <li><strong>Oseltamivir 75mg 2×1, 5 gün</strong> — tüm trimesterlerde güvenli</li>
+    <li>İlk <strong>48 saat</strong> içinde başlanması ideal, geç kalınsa bile verilmeli</li>
+    <li>Hospitalizasyon eşiği gebelerde düşük tutulmalı</li>
+    <li>Şüphe halinde test sonucu beklenmeden tedavi başla</li>
+    <li>Ateş yönetimi: <strong>Parasetamol</strong> (NSAID — 3. trimesterde dikkat)</li>
+</ul>
+<div class="alert alert-green"><strong>Korunma:</strong> İnaktif influenza aşısı her trimesterde önerilir. Hem anneyi hem yenidoğanı korur (maternal antikorlar).</div>
+
+<h3>E. Listeriosis</h3>
+<ul>
+    <li><strong>Etken:</strong> <em>Listeria monocytogenes</em> (gram (+), fakültatif hücre içi)</li>
+    <li>Bulaş: Kontamine gıdalar (yumuşak peynir, hazır et, füme balık, pastörize edilmemiş süt)</li>
+    <li>Gebeler genel popülasyona göre <strong>20 kat</strong> daha duyarlı</li>
+    <li>Obstetrik komplikasyonlar: Abortus, ölü doğum, preterm doğum, koryoamnionit</li>
+    <li><strong>Granulomatosis infantisepticum:</strong> Yaygın granülomlar (ağır form)</li>
+    <li>Tedavi: <strong>Ampisilin 6g/gün IV</strong> (± Gentamisin), en az 14 gün</li>
+</ul>
+
+<h3>E. HIV ve Gebelik</h3>
+<ul>
+    <li>Müdahalesiz vertikal geçiş: %15-45 | <strong>Optimal tedavi ile: &lt;%1</strong></li>
+    <li>En sık bulaş zamanı: <strong>İntrapartum (%10-20)</strong></li>
+    <li>Yönetim: Tüm gebelik boyunca <strong>kombine ART</strong> (TDF/FTC + Dolutegravir)</li>
+    <li>Viral yük &gt;1000 → IV Zidovudin + <strong>Elektif C/S (38. hafta)</strong></li>
+    <li>Viral yük &lt;1000 → Vajinal doğum uygun</li>
+    <li>Birçok gelişmiş ülkede <strong>formül mama tercih edilir</strong>; VY baskılıysa kontrollü emzirme tartışmalı</li>
+</ul>
+
+<h3>F. Hepatit B ve Gebelik</h3>
+<ul>
+    <li>HBeAg (+) annede perinatal bulaş: <strong>%70-90</strong> | HBeAg (-): %10-40</li>
+    <li><strong>Yenidoğanda kronikleşme: %90!</strong></li>
+    <li>Tüm gebelerde HBsAg taraması zorunlu</li>
+    <li>HBV DNA &gt;200.000 IU/mL → <strong>Tenofovir 28-32. haftadan</strong></li>
+    <li>Yenidoğan: <strong>HBIG 0.5mL IM + HBV aşısı (ilk 12 saat!)</strong></li>
+    <li>C/S endikasyonu yok | İmmünoprofilaksi sonrası emzirme güvenli</li>
+</ul>
+
+<h3>G. Grup B Streptokok (GBS)</h3>
+<ul>
+    <li><em>Streptococcus agalactiae</em> — <strong>En sık neonatal sepsis nedeni</strong></li>
+    <li>Vajinal/rektal kolonizasyon: %10-30</li>
+    <li>Tarama: <strong>35-37. haftalarda</strong> vajinal ve rektal sürüntü kültürü</li>
+    <li>Risk faktörleri: Preterm doğum (&lt;37 hafta), membran rüptürü &gt;18 saat, intrapartum ateş</li>
+</ul>
+
+<h4>İntrapartum Antibiyotik Profilaksisi</h4>
+<p><strong>Endikasyonlar:</strong> GBS kültür (+) | GBS bakteriürisi | Önceki GBS hastalıklı bebek | Kültür bilinmiyor + risk faktörü</p>
+<ul>
+    <li><strong>1. seçenek:</strong> Penisilin G 5MU IV yükleme → 2.5MU / 4 saat</li>
+    <li><strong>Alternatif:</strong> Ampisilin 2g → 1g / 4 saat</li>
+    <li><strong>Alerji:</strong> Klindamisin veya Vankomisin</li>
+</ul>
+
+<h3>H. Üriner Sistem Enfeksiyonları</h3>
+<p><strong>En sık görülen gebelik enfeksiyonu</strong> (prevalans %2-10). En sık etken: <em>E. coli</em> (%80-90).</p>
+<p>Gebelikte neden artar: Progesteron → üreter dilatasyonu/hipotoni, büyüyen uterus → mekanik bası, idrar stazı, glikozüri.</p>
+
+<table>
+    <tr><th>Form</th><th>Klinik</th><th>Tedavi</th></tr>
+    <tr><td><strong>ASB</strong></td><td>Semptom yok, kültür ≥10⁵ CFU/mL</td><td>Amoksisilin / Sefaleksin / Nitrofurantoin, 3-7 gün</td></tr>
+    <tr><td><strong>Akut Sistit</strong></td><td>Dizüri, pollaküri, suprapubik ağrı</td><td>Sefaleksin / Amoks-klav / Fosfomisin, 5-7 gün</td></tr>
+    <tr><td><strong>Akut Piyelonefrit</strong></td><td>Yüksek ateş, flank ağrısı, CVAT (+)</td><td><strong>Hospitalizasyon + Seftriakson IV</strong>, 10-14 gün</td></tr>
+</table>
+<div class="alert alert-red"><strong>Tedavisiz ASB → %20-40 piyelonefrite ilerler!</strong> İlk vizitte idrar kültürü ile tarama ZORUNLU.</div>
+
+<!-- ================================================================ -->
+<h3>I. Koryoamnionit (İntraamniyal Enfeksiyon)</h3>
+<h4>Tanı Kriterleri</h4>
+<p><strong>Maternal ateş</strong> (≥39°C tek ölçüm veya ≥38°C tekrarlayan) + en az birisi: maternal taşikardi, fetal taşikardi, pürülan servikal akıntı, lökositoz.</p>
+<ul>
+    <li><strong>Risk faktörleri:</strong> Uzamış membran rüptürü, multipl vajinal muayene, GBS kolonizasyonu</li>
+    <li><strong>Tedavi:</strong> Ampisilin + Gentamisin IV — doğum geciktirilmez, C/S endikasyonu değil</li>
+    <li>Komplikasyonlar: Neonatal sepsis, maternal sepsis, postpartum endometrit</li>
+</ul>
+
+<h3>J. Postpartum Endometrit</h3>
+<ul>
+    <li>C/S sonrası en sık enfeksiyon (%5-10 elektif, %15-20 acil/uzamış doğum)</li>
+    <li>Bulgular: Ateş, uterin hassasiyet, kötü kokulu loşiya</li>
+    <li>Polimikrobiyal (aerob + anaerob)</li>
+</ul>
+<h4>Tedavi</h4>
+<ul>
+    <li><strong>Klindamisin 900mg IV/8saat + Gentamisin IV</strong> veya Ampisilin-Sulbaktam 3g IV/6saat</li>
+    <li>48 saat ateşsiz kalınca IV kesilir — oral geçiş genellikle gerekmez</li>
+</ul>
+<h4>Risk Faktörleri</h4>
+<p>Acil/uzamış C/S, uzamış doğum eylemi, koryoamnionit, çoklu vajinal muayene, membran rüptürü &gt;18 saat</p>
+
+<!-- ================================================================ -->
+<h2 id="ilac">17. Gebelikte İlaç &amp; Aşı Güvenliği</h2>
+
+<h3>Antibiyotik Güvenliği</h3>
+<table>
+    <tr><th style="background: var(--green);">✅ Güvenli</th><th style="background: var(--amber);">⚠️ Dikkatli</th><th style="background: var(--red);">❌ Kontrendike</th></tr>
+    <tr><td>Penisilinler (Amoksisilin, Ampisilin)</td><td>Nitrofurantoin (genel olarak güvenli; term'e yakın ve G6PD'de dikkat)</td><td>Tetrasiklinler (diş/kemik anomalisi)</td></tr>
+    <tr><td>Sefalosporinler (tüm nesiller)</td><td>TMP-SMX (1. trim NTD)</td><td>Florokinolonlar (kıkırdak hasarı)</td></tr>
+    <tr><td>Makrolidler (Azitromisin, Eritromisin)</td><td>Metronidazol (1. trim sonrası güvenli)</td><td>Aminoglikozidler (oto/nefrotoksisite)</td></tr>
+    <tr><td>Fosfomisin</td><td>Klindamisin</td><td>Kloramfenikol (gri bebek sendromu)</td></tr>
+</table>
+
+<h3>Gebelikte Aşılama</h3>
+<div class="two-col">
+    <div class="col-box">
+        <h4 style="color: var(--green);">✅ Önerilen</h4>
+        <ul>
+            <li><strong>İnfluenza (inaktif)</strong> — Her trimester</li>
+            <li><strong>Tdap</strong> — 27-36. hafta</li>
+            <li><strong>COVID-19 (mRNA)</strong> — Her trimester</li>
+            <li><strong>RSV</strong> — 32-36. hafta</li>
+        </ul>
+    </div>
+    <div class="col-box">
+        <h4 style="color: var(--red);">❌ Kontrendike (Canlı Aşılar)</h4>
+        <ul>
+            <li>MMR</li>
+            <li>Varicella</li>
+            <li>BCG</li>
+            <li>HPV (ertelenmeli)</li>
+            <li>Canlı influenza</li>
+        </ul>
+    </div>
+</div>
+<div class="alert alert-amber"><strong>Canlı aşılar</strong> gebelikte kontrendikedir. Aşı sonrası en az <strong>1 ay</strong> gebelikten kaçınılmalıdır.</div>
+
+<!-- ================================================================ -->
+<h2 id="tarama">18. Prenatal Enfeksiyon Tarama Özeti</h2>
+
+<table>
+    <tr><th>Enfeksiyon</th><th>Tarama Zamanı</th><th>Test</th><th>Not</th></tr>
+    <tr><td><strong>HIV</strong></td><td>İlk vizit, 3. trim (yüksek risk)</td><td>HIV Ag/Ab</td><td><span class="badge badge-green">Rutin</span></td></tr>
+    <tr><td><strong>Hepatit B</strong></td><td>İlk vizit</td><td>HBsAg</td><td><span class="badge badge-green">Rutin</span></td></tr>
+    <tr><td><strong>Sifiliz</strong></td><td>İlk vizit, 3. trim (risk)</td><td>RPR/VDRL → TPHA</td><td><span class="badge badge-green">Rutin</span></td></tr>
+    <tr><td><strong>Rubella</strong></td><td>İlk vizit</td><td>IgG</td><td>Bağışıklık kontrolü</td></tr>
+    <tr><td><strong>GBS</strong></td><td>35-37. hafta</td><td>Kültür</td><td><span class="badge badge-green">Rutin</span></td></tr>
+    <tr><td><strong>Bakteriüri</strong></td><td>İlk vizit</td><td>İdrar kültürü</td><td><span class="badge badge-green">Rutin</span></td></tr>
+    <tr><td><strong>CMV, Toxoplasma</strong></td><td>—</td><td>Seroloji</td><td><span class="badge badge-amber">Endike ise</span></td></tr>
+</table>
+
+<hr>
+
+<h2>Klinik Pearls — Özet</h2>
+
+<div class="two-col">
+    <div class="col-box">
+        <h4 style="color: var(--blue);">CYBH Altın Kuralları</h4>
+        <ol>
+            <li>Asemptomatik ≠ enfeksiyonsuz</li>
+            <li>Ülser = Sifiliz, Herpes, Şankroid düşün</li>
+            <li>Akıntı/servisit-üretritte NAAT sonucu beklenemiyorsa veya takip riski varsa → Gonore + Klamidya empirik tedavi</li>
+            <li>Partner tedavisi = reenfeksiyon ↓</li>
+            <li>Bir CYBH = Diğerleri için tarama fırsatı</li>
+        </ol>
+    </div>
+    <div class="col-box">
+        <h4 style="color: var(--purple);">Gebelik Anahtar Noktaları</h4>
+        <ol>
+            <li>CMV: En sık konjenital enf., <em>periventriküler</em> kalsifikasyon</li>
+            <li>Toxoplasma: <em>Yaygın</em> kalsifikasyon, korioretinit</li>
+            <li>Rubella: Sağırlık, katarakt, kardiyak defekt</li>
+            <li>HSV: Aktif lezyonda C/S</li>
+            <li>GBS: İntrapartum profilaksi</li>
+            <li>HIV, HBV: Tedavi ile vertikal geçiş önlenebilir!</li>
+        </ol>
+    </div>
+</div>
+
+
+<hr>
+
+<h2>Kaynaklar</h2>
+<ol>
+    <li>Centers for Disease Control and Prevention (CDC). <strong>Sexually Transmitted Infections Treatment Guidelines, 2021.</strong> MMWR Recomm Rep.</li>
+    <li>World Health Organization (WHO). <strong>WHO Guidelines for the Treatment of Sexually Transmitted Infections.</strong></li>
+    <li>American College of Obstetricians and Gynecologists (ACOG). <strong>Practice Bulletins and Committee Opinions.</strong></li>
+    <li>Panel on Antiretroviral Guidelines for Adults and Adolescents. <strong>Guidelines for the Use of Antiretroviral Agents in HIV.</strong></li>
+    <li>American Academy of Pediatrics. <strong>Red Book: 2024 Report of the Committee on Infectious Diseases.</strong></li>
+    <li>Briggs GG et al. <strong>Drugs in Pregnancy and Lactation.</strong></li>
+</ol>
+
+<hr>
+<p style="text-align: center; color: var(--gray); font-size: 0.9em; margin-top: 40px;">
+    İzmir Demokrasi Üniversitesi Tıp Fakültesi — Kadın Hastalıkları ve Doğum AD<br>
+    Buca Seyfi Demirsoy EAH &bull; Uzm. Dr. Egehan Bilen &bull; 2025-2026
+</p>
+
+</body>
+</html>

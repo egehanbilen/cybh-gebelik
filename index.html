@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBH & Gebelikte Enfeksiyon — İDÜ Tıp Fakültesi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a12;
+            --bg-secondary: #10101c;
+            --bg-card: #181828;
+            --bg-card-hover: #1e1e32;
+            --accent-1: #ff6b9d;
+            --accent-2: #c44569;
+            --accent-3: #f8b500;
+            --accent-4: #00d4aa;
+            --accent-5: #7c5cff;
+            --accent-6: #00b4d8;
+            --accent-7: #ff8c42;
+            --accent-teal: #14b8a6;
+            --accent-coral: #f87171;
+            --text-primary: #ffffff;
+            --text-secondary: #c4c4d8;
+            --text-muted: #9494a8;
+            --gradient-1: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            --gradient-2: linear-gradient(135deg, #7c5cff 0%, #00b4d8 100%);
+            --gradient-3: linear-gradient(135deg, #f8b500 0%, #ff6b9d 100%);
+            --gradient-4: linear-gradient(135deg, #00d4aa 0%, #00b4d8 100%);
+            --gradient-5: linear-gradient(135deg, #ff8c42 0%, #f8b500 100%);
+            --gradient-teal: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            --gradient-coral: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 19px; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        .presentation { width: 100vw; height: 100vh; position: relative; }
+
+        #particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        /* ===== SLIDE BASE ===== */
+        .slide {
+            position: absolute; width: 100%; height: 100%;
+            padding: 45px 65px; display: none; flex-direction: column;
+            background: var(--bg-primary); overflow: hidden; z-index: 1;
+        }
+        .slide.active { display: flex; }
+        .slide.active.anim-fade,
+        .slide.active.anim-slide-up,
+        .slide.active.anim-slide-left,
+        .slide.active.anim-zoom,
+        .slide.active.anim-flip { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .slide.active .stagger {
+            opacity: 0; animation: staggerUp 0.35s ease-out forwards;
+        }
+        .slide.active .stagger:nth-child(1) { animation-delay: 0.05s; }
+        .slide.active .stagger:nth-child(2) { animation-delay: 0.1s; }
+        .slide.active .stagger:nth-child(3) { animation-delay: 0.15s; }
+        .slide.active .stagger:nth-child(4) { animation-delay: 0.2s; }
+        .slide.active .stagger:nth-child(5) { animation-delay: 0.25s; }
+        .slide.active .stagger:nth-child(6) { animation-delay: 0.3s; }
+        .slide.active .stagger:nth-child(7) { animation-delay: 0.35s; }
+        .slide.active .stagger:nth-child(8) { animation-delay: 0.4s; }
+        @keyframes staggerUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        .slide.active .card-animate {
+            opacity: 0; animation: cardReveal 0.4s ease-out forwards;
+        }
+        .slide.active .card-animate:nth-child(1) { animation-delay: 0.08s; }
+        .slide.active .card-animate:nth-child(2) { animation-delay: 0.16s; }
+        .slide.active .card-animate:nth-child(3) { animation-delay: 0.24s; }
+        .slide.active .card-animate:nth-child(4) { animation-delay: 0.32s; }
+        @keyframes cardReveal { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+        /* ===== TITLE SLIDE ===== */
+        .title-slide {
+            justify-content: center; align-items: center; text-align: center;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(255, 107, 157, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(124, 92, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 212, 170, 0.06) 0%, transparent 70%),
+                var(--bg-primary);
+        }
+        .title-slide::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .university-badge {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 12px 28px; background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 50px;
+            margin-bottom: 24px; backdrop-filter: blur(20px);
+            position: relative; z-index: 1;
+        }
+        .university-badge .badge-icon {
+            width: 36px; height: 36px; background: var(--gradient-2);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 18px;
+        }
+        .university-badge .badge-text {
+            font-size: 1rem; color: var(--text-secondary); font-weight: 500;
+            letter-spacing: 0.3px; text-align: left;
+        }
+        .university-badge .badge-text strong { color: var(--text-primary); font-weight: 700; }
+
+        .title-slide .icon-wrapper {
+            width: 120px; height: 120px; background: var(--gradient-1);
+            border-radius: 36px; display: flex; align-items: center;
+            justify-content: center; font-size: 56px; margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+            animation: float 8s ease-in-out infinite;
+            position: relative; z-index: 1;
+        }
+        .title-slide h1 {
+            font-size: 3.8rem; font-weight: 900; letter-spacing: -2px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #ff6b9d 50%, #7c5cff 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; position: relative; z-index: 1;
+        }
+        .title-slide .subtitle {
+            font-size: 1.4rem; color: var(--text-secondary); font-weight: 400;
+            line-height: 1.8; position: relative; z-index: 1;
+        }
+        .title-slide .tags {
+            display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap;
+            justify-content: center; position: relative; z-index: 1;
+        }
+        .tag {
+            padding: 10px 24px; border-radius: 50px; font-size: 1rem;
+            font-weight: 600; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .tag:hover { opacity: 0.85; }
+        .tag.pink { background: rgba(255,107,157,0.15); border-color: rgba(255,107,157,0.4); color: var(--accent-1); }
+        .tag.purple { background: rgba(124,92,255,0.15); border-color: rgba(124,92,255,0.4); color: var(--accent-5); }
+        .tag.green { background: rgba(0,212,170,0.15); border-color: rgba(0,212,170,0.4); color: var(--accent-4); }
+        .tag.teal { background: rgba(20,184,166,0.15); border-color: rgba(20,184,166,0.4); color: var(--accent-teal); }
+        .tag.gold { background: rgba(248,181,0,0.15); border-color: rgba(248,181,0,0.4); color: var(--accent-3); }
+
+        .title-slide .dept-info {
+            margin-top: 20px; font-size: 1.05rem; color: var(--text-muted);
+            position: relative; z-index: 1; line-height: 1.8;
+        }
+        .title-slide .dept-info span {
+            display: inline-block; padding: 6px 16px;
+            background: rgba(124,92,255,0.1); border-radius: 8px;
+            border: 1px solid rgba(124,92,255,0.2); color: var(--accent-5); font-weight: 500;
+        }
+
+        .qr-section {
+            display: flex; align-items: center; gap: 16px; margin-top: 24px;
+            padding: 14px 24px; background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+            position: relative; z-index: 1;
+        }
+        .qr-section img { border-radius: 8px; }
+        .qr-section .qr-text {
+            font-size: 0.95rem; color: var(--text-muted); text-align: left;
+        }
+        .qr-section .qr-text strong { color: var(--accent-4); }
+
+        /* ===== SECTION SLIDE ===== */
+        .section-slide { justify-content: center; align-items: center; text-align: center; }
+        .section-slide.pink { background: radial-gradient(ellipse at center, rgba(255,107,157,0.25) 0%, transparent 60%), var(--bg-primary); }
+        .section-slide.purple { background: radial-gradient(ellipse at center, rgba(124,92,255,0.25) 0%, transparent 60%), var(--bg-primary); }
+        .section-slide.green { background: radial-gradient(ellipse at center, rgba(0,212,170,0.25) 0%, transparent 60%), var(--bg-primary); }
+        .section-slide.gold { background: radial-gradient(ellipse at center, rgba(248,181,0,0.25) 0%, transparent 60%), var(--bg-primary); }
+        .section-slide.blue { background: radial-gradient(ellipse at center, rgba(0,180,216,0.25) 0%, transparent 60%), var(--bg-primary); }
+        .section-slide.teal { background: radial-gradient(ellipse at center, rgba(20,184,166,0.25) 0%, transparent 60%), var(--bg-primary); }
+        .section-slide.coral { background: radial-gradient(ellipse at center, rgba(248,113,113,0.25) 0%, transparent 60%), var(--bg-primary); }
+        .section-number {
+            font-family: 'Space Mono', monospace; font-size: 10rem; font-weight: 700;
+            opacity: 0.08; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .section-slide h2 {
+            font-size: 4rem; font-weight: 800; letter-spacing: -2px;
+            position: relative; z-index: 1;
+        }
+        .section-slide .section-subtitle {
+            font-size: 1.6rem; color: var(--text-secondary); margin-top: 20px;
+            position: relative; z-index: 1;
+        }
+        .section-slide .section-icon {
+            font-size: 4rem; margin-bottom: 20px; animation: float 8s ease-in-out infinite;
+            position: relative; z-index: 1;
+        }
+
+        /* ===== CONTENT SLIDES ===== */
+        .content-slide h2 {
+            font-size: 2.4rem; font-weight: 700; margin-bottom: 22px;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .content-slide h2 .emoji { font-size: 2rem; }
+        .content-slide h2::after {
+            content: ''; flex: 1; height: 2px;
+            background: linear-gradient(90deg, var(--accent-1), transparent);
+            margin-left: 20px;
+        }
+
+        /* ===== GRIDS ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-card); border-radius: 18px; padding: 22px;
+            border: 1px solid var(--glass-border); transition: border-color 0.2s ease;
+            position: relative; overflow: hidden;
+        }
+        .card:hover { border-color: rgba(255,255,255,0.12); }
+        .card h3 {
+            font-size: 1.3rem; font-weight: 700; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .card h3.pink { color: var(--accent-1); }
+        .card h3.purple { color: var(--accent-5); }
+        .card h3.green { color: var(--accent-4); }
+        .card h3.gold { color: var(--accent-3); }
+        .card h3.blue { color: var(--accent-6); }
+        .card h3.teal { color: var(--accent-teal); }
+        .card h3.coral { color: var(--accent-coral); }
+        .card ul { list-style: none; }
+        .card li {
+            padding: 6px 0; padding-left: 24px; position: relative;
+            color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6;
+        }
+        .card li::before {
+            content: ''; position: absolute; left: 0; top: 12px;
+            width: 8px; height: 8px; border-radius: 50%; background: var(--accent-1);
+        }
+        .card li:nth-child(2)::before { background: var(--accent-5); }
+        .card li:nth-child(3)::before { background: var(--accent-4); }
+        .card li:nth-child(4)::before { background: var(--accent-3); }
+        .card li:nth-child(5)::before { background: var(--accent-6); }
+        .card li:nth-child(6)::before { background: var(--accent-7); }
+
+        /* ===== STAT CARDS ===== */
+        .stat-card {
+            background: var(--bg-card); border-radius: 20px; padding: 24px;
+            text-align: center; border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .stat-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-4px); }
+        .stat-card .icon { font-size: 2.4rem; margin-bottom: 10px; }
+        .stat-card .number {
+            font-size: 2.2rem; font-weight: 800;
+            background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-card:nth-child(2) .number { background: var(--gradient-3); -webkit-background-clip: text; }
+        .stat-card:nth-child(3) .number { background: var(--gradient-4); -webkit-background-clip: text; }
+        .stat-card:nth-child(4) .number { background: var(--gradient-2); -webkit-background-clip: text; }
+        .stat-card .label { color: var(--text-secondary); font-size: 1rem; margin-top: 6px; line-height: 1.4; }
+
+        /* ===== KEY POINTS ===== */
+        .key-point {
+            background: linear-gradient(135deg, rgba(255,107,157,0.08), rgba(124,92,255,0.08));
+            border: 1px solid rgba(255,107,157,0.25); border-radius: 16px;
+            padding: 16px; margin: 8px 0;
+        }
+        .key-point h4 { color: var(--accent-1); font-size: 1.15rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .key-point p { color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem; }
+
+        /* ===== WARNING / SUCCESS / INFO BOXES ===== */
+        .warning-box {
+            background: linear-gradient(135deg, rgba(248,181,0,0.08), rgba(255,107,157,0.08));
+            border: 1px solid rgba(248,181,0,0.35); border-radius: 16px;
+            padding: 16px; margin: 8px 0;
+        }
+        .warning-box h4 { color: var(--accent-3); font-size: 1.15rem; margin-bottom: 8px; }
+        .warning-box p { color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem; }
+
+        .success-box {
+            background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(0,180,216,0.08));
+            border: 1px solid rgba(0,212,170,0.35); border-radius: 16px;
+            padding: 16px; margin: 8px 0;
+        }
+        .success-box h4 { color: var(--accent-4); font-size: 1.15rem; margin-bottom: 8px; }
+        .success-box p, .success-box ul { color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem; }
+
+        .danger-box {
+            background: linear-gradient(135deg, rgba(248,113,113,0.08), rgba(220,38,38,0.08));
+            border: 1px solid rgba(248,113,113,0.35); border-radius: 16px;
+            padding: 16px; margin: 8px 0;
+        }
+        .danger-box h4 { color: var(--accent-coral); font-size: 1.15rem; margin-bottom: 8px; }
+        .danger-box p { color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem; }
+
+        /* ===== TABLE ===== */
+        .table-container { flex: 1; overflow: auto; border-radius: 16px; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1.05rem; }
+        th {
+            background: var(--gradient-1); color: white; padding: 16px 18px;
+            text-align: left; font-weight: 600; position: sticky; top: 0;
+        }
+        th:first-child { border-radius: 12px 0 0 0; }
+        th:last-child { border-radius: 0 12px 0 0; }
+        td {
+            padding: 14px 18px; background: var(--bg-card);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: var(--text-secondary); transition: background 0.2s ease;
+        }
+        tr:hover td { background: var(--bg-card-hover); }
+        tr:last-child td:first-child { border-radius: 0 0 0 12px; }
+        tr:last-child td:last-child { border-radius: 0 0 12px 0; }
+
+        /* ===== TIMELINE ===== */
+        .timeline { position: relative; padding-left: 40px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 12px; top: 0; bottom: 0;
+            width: 3px; background: linear-gradient(180deg, var(--accent-1), var(--accent-5), var(--accent-4));
+            border-radius: 3px;
+        }
+        .timeline-item {
+            position: relative; padding: 16px 24px; background: var(--bg-card);
+            border-radius: 16px; margin-bottom: 14px; border: 1px solid var(--glass-border);
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -34px; top: 22px;
+            width: 16px; height: 16px; background: var(--accent-1);
+            border-radius: 50%; border: 3px solid var(--bg-primary);
+        }
+        .timeline-item:nth-child(2)::before { background: var(--accent-3); }
+        .timeline-item:nth-child(3)::before { background: var(--accent-4); }
+        .timeline-item:nth-child(4)::before { background: var(--accent-5); }
+        .timeline-item h4 { color: var(--accent-1); margin-bottom: 6px; font-size: 1.15rem; }
+        .timeline-item:nth-child(2) h4 { color: var(--accent-3); }
+        .timeline-item:nth-child(3) h4 { color: var(--accent-4); }
+        .timeline-item:nth-child(4) h4 { color: var(--accent-5); }
+        .timeline-item p { color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem; }
+
+        /* ===== FLOWCHART ===== */
+        .flowchart { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+        .flow-item {
+            padding: 16px 26px; background: var(--bg-card); border-radius: 16px;
+            text-align: center; border: 2px solid rgba(255,107,157,0.3);
+            min-width: 160px; transition: all 0.3s ease;
+        }
+        .flow-item:hover { border-color: var(--accent-1); }
+        .flow-item.highlight {
+            background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(196,69,105,0.15));
+            border-color: var(--accent-1);
+        }
+        .flow-arrow { font-size: 2rem; color: var(--accent-1); }
+
+        /* ===== COMPARISON ===== */
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .compare-box {
+            background: var(--bg-card); border-radius: 20px; padding: 24px;
+            border-top: 4px solid var(--accent-4); transition: all 0.3s ease;
+        }
+        .compare-box.danger { border-top-color: var(--accent-1); }
+        .compare-box h3 { margin-bottom: 16px; font-size: 1.3rem; }
+
+        /* ===== TRIAD BOX ===== */
+        .triad-box {
+            background: linear-gradient(135deg, rgba(124,92,255,0.12), rgba(0,180,216,0.12));
+            border: 2px solid var(--accent-5); border-radius: 20px; padding: 22px; margin: 14px 0;
+        }
+        .triad-box h4 { color: var(--accent-5); font-size: 1.2rem; margin-bottom: 14px; text-align: center; }
+        .triad-items { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .triad-item {
+            display: flex; align-items: center; gap: 10px; font-size: 1.15rem;
+            color: var(--text-primary); padding: 10px 16px;
+            background: rgba(255,255,255,0.04); border-radius: 12px;
+        }
+        .triad-item .icon { font-size: 1.4rem; }
+
+        /* ===== TORCH BOX ===== */
+        .torch-container { display: flex; flex-direction: column; gap: 14px; margin: 20px 0; }
+        .torch-item {
+            display: flex; align-items: center; gap: 24px; padding: 16px 26px;
+            background: var(--bg-card); border-radius: 16px;
+            border-left: 4px solid var(--accent-1); transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        .torch-item:nth-child(2) { border-left-color: var(--accent-3); }
+        .torch-item:nth-child(3) { border-left-color: var(--accent-4); }
+        .torch-item:nth-child(4) { border-left-color: var(--accent-5); }
+        .torch-item:nth-child(5) { border-left-color: var(--accent-6); }
+        .torch-item:hover { background: var(--bg-card-hover); }
+        .torch-letter {
+            width: 52px; height: 52px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.7rem; font-weight: 800;
+            background: var(--gradient-1); border-radius: 14px; flex-shrink: 0;
+        }
+        .torch-item:nth-child(2) .torch-letter { background: var(--gradient-3); }
+        .torch-item:nth-child(3) .torch-letter { background: var(--gradient-4); }
+        .torch-item:nth-child(4) .torch-letter { background: var(--gradient-2); }
+        .torch-item:nth-child(5) .torch-letter { background: linear-gradient(135deg, #00b4d8, #0077b6); }
+        .torch-name { font-size: 1.2rem; color: var(--text-primary); }
+        .torch-name strong { color: var(--accent-1); }
+        .torch-item:nth-child(2) .torch-name strong { color: var(--accent-3); }
+        .torch-item:nth-child(3) .torch-name strong { color: var(--accent-4); }
+        .torch-item:nth-child(4) .torch-name strong { color: var(--accent-5); }
+        .torch-item:nth-child(5) .torch-name strong { color: var(--accent-6); }
+
+        /* ===== MNEMONIC (5P) ===== */
+        .mnemonic-box {
+            background: linear-gradient(135deg, rgba(124,92,255,0.12), rgba(0,180,216,0.12));
+            border: 2px solid var(--accent-5); border-radius: 20px; padding: 26px; text-align: center;
+        }
+        .mnemonic-box h3 { color: var(--accent-5); font-size: 1.4rem; margin-bottom: 16px; }
+        .mnemonic-letters { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .mnemonic-letter {
+            width: 52px; height: 52px; background: var(--gradient-2); border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; font-weight: 800; color: white;
+        }
+        .mnemonic-meanings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: center; }
+        .mnemonic-meanings div strong { display: block; margin-bottom: 4px; }
+
+        /* ===== BAR CHART ===== */
+        .bar-chart { display: flex; flex-direction: column; gap: 12px; }
+        .bar-row { display: flex; align-items: center; gap: 12px; }
+        .bar-label { width: 60px; font-size: 0.95rem; color: var(--text-muted); text-align: right; }
+        .bar-track { flex: 1; background: var(--bg-card); border-radius: 10px; height: 36px; overflow: hidden; }
+        .bar-fill {
+            height: 100%; display: flex; align-items: center; padding-left: 12px;
+            font-weight: 700; font-size: 0.95rem; border-radius: 10px;
+            transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        /* ===== BADGE ===== */
+        .badge {
+            display: inline-block; padding: 4px 14px; border-radius: 50px;
+            font-size: 0.85rem; font-weight: 600;
+        }
+        .badge-teal { background: rgba(20,184,166,0.2); color: var(--accent-teal); border: 1px solid rgba(20,184,166,0.4); }
+        .badge-coral { background: rgba(248,113,113,0.2); color: var(--accent-coral); border: 1px solid rgba(248,113,113,0.4); }
+        .badge-gold { background: rgba(248,181,0,0.2); color: var(--accent-3); border: 1px solid rgba(248,181,0,0.4); }
+        .badge-purple { background: rgba(124,92,255,0.2); color: var(--accent-5); border: 1px solid rgba(124,92,255,0.4); }
+        .badge-green { background: rgba(0,212,170,0.2); color: var(--accent-4); border: 1px solid rgba(0,212,170,0.4); }
+
+        /* ===== QUIZ STYLES ===== */
+        .quiz-container { max-width: 900px; width: 100%; margin: 0 auto; }
+        .quiz-question {
+            font-size: 1.4rem; color: var(--text-primary); margin-bottom: 26px;
+            padding: 22px 28px; background: linear-gradient(135deg, rgba(124,92,255,0.1), rgba(0,180,216,0.1));
+            border: 1px solid rgba(124,92,255,0.3); border-radius: 16px; line-height: 1.6;
+        }
+        .quiz-question .q-number {
+            display: inline-block; width: 36px; height: 36px; background: var(--gradient-2);
+            border-radius: 10px; text-align: center; line-height: 36px;
+            font-size: 1rem; font-weight: 700; margin-right: 12px;
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 14px; }
+        .quiz-option {
+            padding: 16px 22px; background: var(--bg-card); border: 2px solid var(--glass-border);
+            border-radius: 14px; cursor: pointer; transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+            font-size: 1.15rem; color: var(--text-secondary); display: flex; align-items: center; gap: 14px;
+        }
+        .quiz-option .option-letter {
+            width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1rem; color: var(--text-muted); flex-shrink: 0;
+        }
+        .quiz-option:hover { background: var(--bg-card-hover); border-color: var(--accent-5); color: var(--text-primary); }
+        .quiz-option:hover .option-letter { background: var(--accent-5); color: white; }
+        .quiz-option.correct { background: rgba(0,212,170,0.15); border-color: var(--accent-4); color: var(--accent-4); }
+        .quiz-option.correct .option-letter { background: var(--accent-4); color: white; }
+        .quiz-option.incorrect { background: rgba(255,107,157,0.15); border-color: var(--accent-1); color: var(--accent-1); }
+        .quiz-option.incorrect .option-letter { background: var(--accent-1); color: white; }
+        .quiz-option.disabled { pointer-events: none; opacity: 0.6; }
+        .quiz-feedback { margin-top: 24px; padding: 18px 22px; border-radius: 14px; display: none; font-size: 1.15rem; }
+        .quiz-feedback.show { display: block; animation: staggerUp 0.4s ease; }
+        .quiz-feedback.correct-fb { background: rgba(0,212,170,0.12); border: 1px solid rgba(0,212,170,0.4); color: var(--accent-4); }
+        .quiz-feedback.incorrect-fb { background: rgba(255,107,157,0.12); border: 1px solid rgba(255,107,157,0.4); color: var(--accent-1); }
+
+        /* TRUE/FALSE */
+        .tf-statements { display: flex; flex-direction: column; gap: 14px; }
+        .tf-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--bg-card); border: 2px solid var(--glass-border); border-radius: 14px; }
+        .tf-row .tf-text { flex: 1; font-size: 1.1rem; color: var(--text-secondary); line-height: 1.5; }
+        .tf-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+        .tf-btn {
+            padding: 8px 18px; border: 2px solid var(--glass-border); border-radius: 10px;
+            background: transparent; color: var(--text-secondary); font-size: 1rem;
+            font-weight: 600; cursor: pointer; font-family: 'Outfit', sans-serif; transition: all 0.2s ease;
+        }
+        .tf-btn:hover { border-color: var(--accent-5); color: var(--text-primary); }
+        .tf-btn.selected-correct { background: rgba(0,212,170,0.2); border-color: var(--accent-4); color: var(--accent-4); }
+        .tf-btn.selected-wrong { background: rgba(255,107,157,0.2); border-color: var(--accent-1); color: var(--accent-1); }
+        .tf-btn.show-correct { background: rgba(0,212,170,0.15); border-color: var(--accent-4); color: var(--accent-4); }
+        .tf-btn.disabled { pointer-events: none; opacity: 0.5; }
+        .tf-row.answered-correct { border-color: var(--accent-4); background: rgba(0,212,170,0.12); }
+        .tf-row.answered-correct .tf-text { color: var(--accent-4); }
+        .tf-row.answered-wrong { border-color: var(--accent-1); background: rgba(255,107,157,0.12); }
+        .tf-row.answered-wrong .tf-text { color: var(--accent-1); }
+
+        /* MATCHING */
+        .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .match-column h4 { font-size: 1.15rem; margin-bottom: 14px; text-align: center; }
+        .match-column h4.pink { color: var(--accent-1); }
+        .match-column h4.green { color: var(--accent-4); }
+        .match-items { display: flex; flex-direction: column; gap: 10px; }
+        .match-item {
+            padding: 12px 18px; background: var(--bg-card); border: 2px solid var(--glass-border);
+            border-radius: 12px; font-size: 1.1rem; color: var(--text-secondary);
+            cursor: pointer; transition: all 0.2s ease; text-align: center;
+        }
+        .match-item:hover { border-color: var(--accent-5); color: var(--text-primary); }
+        .match-item.selected { border-color: var(--accent-5); background: rgba(124,92,255,0.15); color: var(--text-primary); }
+        .match-item.matched { border-color: var(--accent-4); background: rgba(0,212,170,0.12); color: var(--accent-4); pointer-events: none; }
+        .match-item.wrong { border-color: var(--accent-1); background: rgba(255,107,157,0.12); color: var(--accent-1); }
+        .match-item.disabled { pointer-events: none; opacity: 0.5; }
+
+        /* FILL BLANK */
+        .fib-sentence {
+            font-size: 1.3rem; line-height: 2; color: var(--text-secondary);
+            padding: 22px 28px; background: var(--bg-card); border-radius: 16px;
+            border: 1px solid var(--glass-border); margin-bottom: 22px;
+        }
+        .fib-blank {
+            display: inline-block; min-width: 140px; padding: 4px 14px;
+            border-bottom: 3px solid var(--accent-5); color: var(--accent-5);
+            font-weight: 700; text-align: center;
+        }
+        .fib-blank.filled { border-color: var(--accent-3); color: var(--accent-3); }
+        .fib-blank.correct-blank { border-color: var(--accent-4); color: var(--accent-4); }
+        .fib-blank.wrong-blank { border-color: var(--accent-1); color: var(--accent-1); }
+        .fib-options { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .fib-option {
+            padding: 10px 22px; background: var(--bg-card); border: 2px solid var(--glass-border);
+            border-radius: 12px; font-size: 1.1rem; color: var(--text-secondary);
+            cursor: pointer; font-family: 'Outfit', sans-serif; transition: all 0.2s ease;
+        }
+        .fib-option:hover { border-color: var(--accent-5); color: var(--text-primary); }
+        .fib-option.selected { border-color: var(--accent-3); background: rgba(248,181,0,0.15); color: var(--accent-3); }
+        .fib-option.fib-correct { border-color: var(--accent-4); background: rgba(0,212,170,0.15); color: var(--accent-4); }
+        .fib-option.fib-wrong { border-color: var(--accent-1); background: rgba(255,107,157,0.15); color: var(--accent-1); opacity: 0.6; }
+        .fib-option.disabled { pointer-events: none; }
+
+        /* CASE STUDY */
+        .case-container { background: var(--bg-card); border-radius: 20px; padding: 28px; border: 1px solid var(--glass-border); }
+        .case-header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 2px solid rgba(255,107,157,0.3); }
+        .case-icon { width: 52px; height: 52px; background: var(--gradient-1); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+        .case-title { font-size: 1.4rem; font-weight: 700; color: var(--accent-1); }
+        .case-title small { display: block; font-size: 1rem; color: var(--text-muted); font-weight: 400; margin-top: 4px; }
+        .case-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+        .case-item { padding: 12px 16px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid var(--glass-border); }
+        .case-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+        .case-value { font-size: 1.1rem; color: var(--text-primary); margin-top: 4px; }
+        .case-question-box { background: linear-gradient(135deg, rgba(248,181,0,0.1), rgba(255,140,66,0.1)); border: 1px solid rgba(248,181,0,0.4); border-radius: 14px; padding: 16px 22px; margin-top: 18px; }
+        .case-question-box strong { color: var(--accent-3); }
+        .case-answer { display: none; margin-top: 14px; padding: 16px 22px; background: rgba(0,212,170,0.1); border: 1px solid rgba(0,212,170,0.4); border-radius: 14px; }
+        .case-answer.show { display: block; animation: staggerUp 0.5s ease; }
+        .case-answer h4 { color: var(--accent-4); margin-bottom: 10px; }
+        .case-answer p { color: var(--text-secondary); line-height: 1.7; font-size: 1.1rem; }
+        .reveal-btn {
+            margin-top: 14px; padding: 12px 30px; background: var(--gradient-2); border: none;
+            border-radius: 12px; color: white; font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; font-family: 'Outfit', sans-serif;
+        }
+        .reveal-btn:hover { opacity: 0.9; }
+
+        /* ===== THANK YOU ===== */
+        .thank-slide {
+            justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(ellipse at 30% 70%, rgba(255,107,157,0.2) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 30%, rgba(124,92,255,0.2) 0%, transparent 50%),
+                        var(--bg-primary);
+        }
+        .thank-slide h1 { font-size: 5rem; font-weight: 900; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .thank-slide p { font-size: 1.5rem; color: var(--text-secondary); margin-top: 20px; }
+        .thank-slide .university-footer { margin-top: 30px; color: var(--text-muted); font-size: 1.2rem; line-height: 1.8; }
+        .keyboard-hints { margin-top: 40px; padding: 16px 32px; background: var(--bg-card); border-radius: 16px; display: inline-block; border: 1px solid var(--glass-border); }
+        .keyboard-hints p { font-size: 1rem; color: var(--text-muted); }
+        .keyboard-hints span { display: inline-block; padding: 4px 10px; background: var(--bg-secondary); border-radius: 8px; margin: 0 4px; font-family: 'Space Mono', monospace; font-size: 0.95rem; color: var(--text-primary); border: 1px solid var(--glass-border); }
+
+        /* ===== NAVIGATION ===== */
+        .nav { position: fixed; bottom: 40px; right: 40px; display: flex; gap: 12px; z-index: 1000; }
+        .nav button { width: 52px; height: 52px; border: none; border-radius: 50%; background: var(--bg-card); color: var(--text-primary); font-size: 1.3rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
+        .nav button:hover { background: var(--accent-1); }
+        .progress { position: fixed; bottom: 0; left: 0; height: 4px; background: var(--gradient-1); transition: width 0.4s cubic-bezier(0.16,1,0.3,1); z-index: 1000; }
+        .counter { position: fixed; bottom: 40px; left: 40px; font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--text-muted); z-index: 1000; padding: 8px 16px; background: rgba(0,0,0,0.3); border-radius: 10px; backdrop-filter: blur(10px); }
+        .minimap { position: fixed; top: 50%; right: 16px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 5px; z-index: 1000; }
+        .minimap-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.15); cursor: pointer; transition: all 0.3s ease; }
+        .minimap-dot:hover { background: rgba(255,255,255,0.5); }
+        .minimap-dot.active { background: var(--accent-1); }
+        .minimap-dot.section { width: 9px; height: 9px; }
+
+        /* ===== CONFETTI ===== */
+        .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+        .confetti { position: absolute; width: 10px; height: 10px; border-radius: 2px; animation: confettiFall linear forwards; }
+        @keyframes confettiFall { 0% { transform: translateY(-100%) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1400px) { html { font-size: 17px; } .slide { padding: 35px 45px; } .minimap { display: none; } }
+        @media (max-width: 1100px) {
+            html { font-size: 16px; } .slide { padding: 30px 35px; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: 1fr 1fr; }
+            .title-slide h1 { font-size: 3rem; }
+            .flowchart { flex-direction: column; }
+            .triad-items { flex-direction: column; align-items: center; }
+            .comparison { grid-template-columns: 1fr; }
+            .mnemonic-meanings { grid-template-columns: repeat(3, 1fr); }
+            .match-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <div class="presentation">
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 1: KAPAK -->
+        <!-- ============================================================ -->
+        <div class="slide title-slide active" data-anim="anim-fade">
+            <div class="university-badge">
+                <div class="badge-icon">🏛️</div>
+                <div class="badge-text">
+                    <strong>İzmir Demokrasi Üniversitesi</strong> Tıp Fakültesi<br>
+                    Kadın Hastalıkları ve Doğum AD &bull; Buca Seyfi Demirsoy EAH
+                </div>
+            </div>
+            <div class="icon-wrapper">🩺</div>
+            <h1>CYBH &amp; Gebelikte<br>Enfeksiyon Hastalıkları</h1>
+            <p class="subtitle">Kapsamlı Klinik Yaklaşım</p>
+            <div class="tags">
+                <span class="tag teal">CYBH</span>
+                <span class="tag pink">Perinatal Enfeksiyonlar</span>
+                <span class="tag purple">TORCH</span>
+                <span class="tag green">Tarama &amp; Tedavi</span>
+            </div>
+            <div class="dept-info">
+                Uzm. Dr. Egehan Bilen &bull; <span>2025 - 2026 Akademik Yılı</span>
+            </div>
+            <div class="qr-section">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2Fegehanbilen.github.io%2Fcybh-gebelik&size=120x120&bgcolor=0a0a12&color=ffffff&margin=8" alt="QR Kod" width="120" height="120">
+                <div class="qr-text">
+                    <strong>QR kodu okutarak sunuma erişin</strong><br>
+                    egehanbilen.github.io/cybh-gebelik
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 2: ÖĞRENİM HEDEFLERİ -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🎯</span> Öğrenim Hedefleri</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="teal">CYBH</h3>
+                    <ul>
+                        <li>CYBH epidemiyolojisi ve risk faktörlerini bilmek</li>
+                        <li>Başlıca bakteriyel ve viral CYBH'leri tanımak</li>
+                        <li>Tanı algoritmalarını ve tedavi protokollerini uygulamak</li>
+                        <li>Korunma stratejilerini (PrEP, PEP, aşı) bilmek</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="pink">Gebelikte Enfeksiyon</h3>
+                    <ul>
+                        <li>TORCH enfeksiyonlarının tanı ve yönetimi</li>
+                        <li>Maternal-fetal bulaş yollarını açıklamak</li>
+                        <li>Gebelikte güvenli antibiyotik ve aşıları bilmek</li>
+                        <li>Prenatal enfeksiyon tarama protokollerini uygulamak</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BÖLÜM: CYBH EPİDEMİYOLOJİ -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide teal" data-anim="anim-zoom">
+            <span class="section-number">01</span>
+            <div class="section-icon">📊</div>
+            <h2>CYBH Epidemiyoloji</h2>
+            <p class="section-subtitle">Dünya Genelinde Güncel Veriler</p>
+        </div>
+
+        <!-- DSÖ Verileri -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🌍</span> DSÖ 2024 — Dünya Geneli</h2>
+            <div class="grid-4">
+                <div class="stat-card card-animate">
+                    <div class="icon">🦠</div>
+                    <div class="number">374M</div>
+                    <div class="label">Yeni Klamidya, Gonore,<br>Sifiliz, Trikomonas/Yıl</div>
+                </div>
+                <div class="stat-card card-animate">
+                    <div class="icon">⚠️</div>
+                    <div class="number">500M+</div>
+                    <div class="label">Genital Herpes<br>(HSV-2) Taşıyıcısı</div>
+                </div>
+                <div class="stat-card card-animate">
+                    <div class="icon">🎗️</div>
+                    <div class="number">39M</div>
+                    <div class="label">HIV ile<br>Yaşayan Birey</div>
+                </div>
+                <div class="stat-card card-animate">
+                    <div class="icon">💉</div>
+                    <div class="number">296M</div>
+                    <div class="label">Kronik Hepatit B<br>Taşıyıcısı</div>
+                </div>
+            </div>
+            <div class="warning-box" style="margin-top: 18px;">
+                <h4>⚠️ Dikkat</h4>
+                <p>Her gün dünyada <strong>1 milyondan fazla</strong> yeni CYBH vakası görülmektedir!</p>
+            </div>
+        </div>
+
+        <!-- Yaş Dağılımı -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">📈</span> CYBH Yaş Dağılımı</h2>
+            <div class="bar-chart" style="margin: 20px 0;">
+                <div class="bar-row stagger">
+                    <span class="bar-label">15-19</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 18%; background: var(--gradient-4);">18%</div></div>
+                </div>
+                <div class="bar-row stagger">
+                    <span class="bar-label">20-24</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 35%; background: var(--gradient-1);">35% <span class="badge badge-coral" style="margin-left: 10px; font-size: 0.75rem;">EN YÜKSEK</span></div></div>
+                </div>
+                <div class="bar-row stagger">
+                    <span class="bar-label">25-29</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 22%; background: var(--gradient-3);">22%</div></div>
+                </div>
+                <div class="bar-row stagger">
+                    <span class="bar-label">30-34</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 12%; background: var(--gradient-2);">12%</div></div>
+                </div>
+                <div class="bar-row stagger">
+                    <span class="bar-label">35+</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 13%; background: linear-gradient(135deg, #22c55e, #16a34a);">13%</div></div>
+                </div>
+            </div>
+            <div class="key-point">
+                <h4>💡 Önemli</h4>
+                <p>15-24 yaş grubu tüm vakaların <strong>yarısından fazlasını</strong> oluşturur</p>
+            </div>
+        </div>
+
+        <!-- Risk Faktörleri -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">⚡</span> Risk Faktörleri</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Risk Faktörü</th><th>Rölatif Risk</th><th>Açıklama</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Çoklu partner</strong></td><td><span class="badge badge-coral">3-5x</span></td><td>Risk lineer artar</td></tr>
+                        <tr><td><strong>Korunmasız ilişki</strong></td><td><span class="badge badge-coral">10-20x</span></td><td>Kondom %80-90 koruma</td></tr>
+                        <tr><td><strong>Genç yaş (15-24)</strong></td><td><span class="badge badge-gold">2-3x</span></td><td>Biyolojik + davranışsal</td></tr>
+                        <tr><td><strong>Önceki CYBH</strong></td><td><span class="badge badge-gold">2-5x</span></td><td>Reenfeksiyon riski ↑</td></tr>
+                        <tr><td><strong>MSM</strong></td><td><span class="badge badge-purple">3-10x</span></td><td>HIV, Sifiliz için yüksek</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BÖLÜM: SINIFLANDIRMA -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide coral" data-anim="anim-zoom">
+            <span class="section-number">02</span>
+            <div class="section-icon">🗂️</div>
+            <h2>Sınıflandırma</h2>
+            <p class="section-subtitle">Etiyolojik ve Klinik</p>
+        </div>
+
+        <!-- Etiyolojik -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🔬</span> Etiyolojik Sınıflandırma</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Kategori</th><th>Etken</th><th>Hastalık</th></tr></thead>
+                    <tbody>
+                        <tr><td rowspan="3"><span class="badge badge-teal">BAKTERİYEL</span></td><td><em>Treponema pallidum</em></td><td>Sifiliz</td></tr>
+                        <tr><td><em>Neisseria gonorrhoeae</em></td><td>Gonore</td></tr>
+                        <tr><td><em>Chlamydia trachomatis</em></td><td>Klamidya, LGV</td></tr>
+                        <tr><td rowspan="4"><span class="badge badge-coral">VİRAL</span></td><td>HIV-1, HIV-2</td><td>AIDS</td></tr>
+                        <tr><td>HPV (6, 11, 16, 18...)</td><td>Kondilom, Servikal Ca</td></tr>
+                        <tr><td>HSV-1, HSV-2</td><td>Genital Herpes</td></tr>
+                        <tr><td>HBV, HCV</td><td>Viral Hepatit</td></tr>
+                        <tr><td><span class="badge badge-gold">PARAZİTER</span></td><td><em>Trichomonas vaginalis</em></td><td>Trikomoniazis</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Klinik Sınıflandırma -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">⚖️</span> Klinik Sınıflandırma</h2>
+            <div class="comparison">
+                <div class="compare-box danger">
+                    <h3 class="coral">Ülseratif Lezyonlar</h3>
+                    <ul>
+                        <li>Sifiliz (ağrısız şankr)</li>
+                        <li>Genital Herpes (veziküller)</li>
+                        <li>Şankroid (ağrılı ülser)</li>
+                        <li>LGV (lenfadenopati)</li>
+                        <li>Donovanozis</li>
+                    </ul>
+                </div>
+                <div class="compare-box">
+                    <h3 class="teal">Non-Ülseratif</h3>
+                    <ul>
+                        <li>Gonore (üretrit/servisit)</li>
+                        <li>Klamidya (akıntı)</li>
+                        <li>Trikomoniazis (vajinit)</li>
+                        <li>Kondilom (siğil)</li>
+                        <li>Molluskum kontagiozum</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BÖLÜM: SİFİLİZ -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide purple" data-anim="anim-zoom">
+            <span class="section-number">03</span>
+            <div class="section-icon">☣️</div>
+            <h2>Sifiliz</h2>
+            <p class="section-subtitle">"Büyük Taklitçi"</p>
+        </div>
+
+        <!-- Sifiliz Genel -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🔍</span> Sifiliz — Genel</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="purple">Etken ve Bulaş</h3>
+                    <ul>
+                        <li><strong>Etken:</strong> <em>Treponema pallidum</em> (spiroket)</li>
+                        <li><strong>Bulaş:</strong> Cinsel temas, vertikal, kan</li>
+                        <li><strong>İnkübasyon:</strong> 10-90 gün (ort. 21 gün)</li>
+                        <li><strong>"Büyük Taklitçi"</strong> — Birçok hastalığı taklit eder</li>
+                        <li>Tedavisiz progresif seyir</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="pink">Evreler</h3>
+                    <div class="timeline" style="padding-left: 30px;">
+                        <div class="timeline-item stagger" style="margin-bottom: 10px;">
+                            <h4>1. Primer (3-6 hf)</h4>
+                            <p>Ağrısız şankr &bull; Bölgesel LAP</p>
+                        </div>
+                        <div class="timeline-item stagger" style="margin-bottom: 10px;">
+                            <h4>2. Sekonder (6hf-6ay)</h4>
+                            <p>Palmar/plantar döküntü &bull; Kondiloma lata</p>
+                        </div>
+                        <div class="timeline-item stagger" style="margin-bottom: 10px;">
+                            <h4>3. Latent</h4>
+                            <p>Asemptomatik &bull; Seroloji (+)</p>
+                        </div>
+                        <div class="timeline-item stagger">
+                            <h4>4. Tersiyer</h4>
+                            <p>Gom &bull; KV sifiliz &bull; Nörosifiliz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sifiliz Tanı -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">🧪</span> Sifiliz — Tanı Algoritması</h2>
+            <div class="flowchart">
+                <div class="flow-item highlight stagger"><strong>TARAMA</strong><br><small style="color: var(--text-muted)">RPR / VDRL</small></div>
+                <span class="flow-arrow stagger">→</span>
+                <div class="flow-item stagger"><strong>Reaktif mi?</strong></div>
+                <span class="flow-arrow stagger">→</span>
+                <div class="flow-item stagger" style="border-color: var(--accent-4);"><strong>DOĞRULAMA</strong><br><small style="color: var(--text-muted)">FTA-ABS / TP-PA</small></div>
+            </div>
+            <div class="success-box" style="margin-top: 18px;">
+                <h4>💡 Hatırla</h4>
+                <p><strong>Non-treponemal testler</strong> (VDRL/RPR) tedavi takibinde kullanılır<br>
+                <strong>Treponemal testler</strong> ömür boyu pozitif kalır!</p>
+            </div>
+        </div>
+
+        <!-- Sifiliz Tedavi -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">💊</span> Sifiliz — Tedavi</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Evre</th><th>1. Tercih</th><th>Penisilin Alerjisi</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="badge badge-teal">Primer/Sekonder/Erken Latent</span></td><td><strong>Benzatin Pen G 2.4 MU IM</strong> tek doz</td><td>Doksisiklin 100mg 2x1, 14 gün</td></tr>
+                        <tr><td><span class="badge badge-gold">Geç Latent/Tersiyer</span></td><td><strong>Benzatin Pen G 2.4 MU IM</strong> haftalık x3</td><td>Doksisiklin 100mg 2x1, 28 gün</td></tr>
+                        <tr><td><span class="badge badge-coral">Nörosifiliz</span></td><td><strong>Kristalize Pen G 18-24 MU/gün IV</strong> 10-14 gün</td><td>Desensitizasyon + Penisilin</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="warning-box" style="margin-top: 14px;">
+                <h4>⚡ Jarisch-Herxheimer Reaksiyonu</h4>
+                <p>Tedavi sonrası 24 saat içinde ateş, titreme → Destekleyici tedavi</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- GONORE -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🦠</span> Gonore</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Genel</h3>
+                    <ul>
+                        <li><strong>Etken:</strong> <em>Neisseria gonorrhoeae</em> (gram-negatif diplokok)</li>
+                        <li><strong>İnkübasyon:</strong> 2-5 gün</li>
+                        <li>Erkeklerde: Üretrit (%90+ semptomatik)</li>
+                        <li><strong>Kadınlarda: %50+ ASEMPTOMATİK!</strong></li>
+                        <li>Ekstragenital: Farenjit, proktit</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Cinsiyet Farkları</h3>
+                    <div class="comparison" style="gap: 12px;">
+                        <div style="background: rgba(0,212,170,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(0,212,170,0.2);">
+                            <strong style="color: var(--accent-4);">♂ Erkek</strong>
+                            <p style="color: var(--text-secondary); font-size: 1rem; margin-top: 6px;">Pürülan akıntı, dizüri<br>Semptomlar belirgin</p>
+                        </div>
+                        <div style="background: rgba(255,107,157,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,107,157,0.2);">
+                            <strong style="color: var(--accent-1);">♀ Kadın</strong>
+                            <p style="color: var(--text-secondary); font-size: 1rem; margin-top: 6px;">%50-80 asemptomatik<br><strong>PID → İnfertilite!</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gonore Tedavi -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">💊</span> Gonore — Tedavi (CDC 2021)</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Enfeksiyon</th><th>Tedavi</th><th>Not</th></tr></thead>
+                    <tbody>
+                        <tr><td>Üretral/Servikal/Rektal</td><td><strong>Seftriakson 500mg IM tek doz</strong></td><td>+ Doksisiklin (yalnızca klamidya dışlanmamışsa)</td></tr>
+                        <tr><td>Farengeal</td><td><strong>Seftriakson 500mg IM</strong> (≥150 kg ise 1g)</td><td>Oral tedavi yetersiz!</td></tr>
+                        <tr><td>DGI</td><td><strong>Seftriakson 1g IV/IM günlük</strong></td><td>Hastane yatışı</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="danger-box" style="margin-top: 14px;">
+                <h4>🐛 DİRENÇ ALARMI</h4>
+                <p>Florokinolonlar terk edildi, azitromisin direnci ↑. <strong>Farengeal gonorede test-of-cure (7-14 gün) gerekli!</strong></p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- KLAMİDYA -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🙈</span> Klamidya — "Sessiz Epidemi"</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="teal">Epidemiyoloji</h3>
+                    <div class="grid-3" style="gap: 12px; margin-bottom: 14px;">
+                        <div class="stat-card" style="padding: 16px;">
+                            <div class="number" style="font-size: 1.8rem;">🥇 #1</div>
+                            <div class="label" style="font-size: 0.9rem;">En sık bakteriyel CYBH</div>
+                        </div>
+                        <div class="stat-card" style="padding: 16px;">
+                            <div class="number" style="font-size: 1.8rem;">%70-80</div>
+                            <div class="label" style="font-size: 0.9rem;">♀ Asemptomatik</div>
+                        </div>
+                        <div class="stat-card" style="padding: 16px;">
+                            <div class="number" style="font-size: 1.8rem;">%50</div>
+                            <div class="label" style="font-size: 0.9rem;">♂ Asemptomatik</div>
+                        </div>
+                    </div>
+                    <div class="danger-box">
+                        <h4>⚠️ Komplikasyonlar</h4>
+                        <p>PID → Ektopik gebelik → İnfertilite</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Tedavi</h3>
+                    <div class="table-container" style="font-size: 0.95rem;">
+                        <table>
+                            <thead><tr><th>Durum</th><th>1. Tercih</th></tr></thead>
+                            <tbody>
+                                <tr><td>Komplike olmayan</td><td><strong>Doksisiklin</strong> 100mg 2x1, 7 gün</td></tr>
+                                <tr><td>Gebelikte</td><td><strong>Azitromisin</strong> 1g tek doz</td></tr>
+                                <tr><td>LGV</td><td><strong>Doksisiklin</strong> 100mg 2x1, 21 gün</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="success-box" style="margin-top: 12px;">
+                        <h4>💡 Güncel</h4>
+                        <p>Doksisiklin artık azitromisine tercih ediliyor (daha yüksek kür oranı)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BÖLÜM: HIV/AIDS -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide coral" data-anim="anim-zoom">
+            <span class="section-number">04</span>
+            <div class="section-icon">🎗️</div>
+            <h2>HIV / AIDS</h2>
+            <p class="section-subtitle">Viroloji, Tanı ve Tedavi</p>
+        </div>
+
+        <!-- HIV Viroloji -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🧬</span> HIV — Viroloji</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="coral">Etken</h3>
+                    <ul>
+                        <li><strong>HIV-1:</strong> Dünya genelinde yaygın</li>
+                        <li><strong>HIV-2:</strong> Batı Afrika, daha yavaş seyir</li>
+                        <li><strong>Hedef:</strong> CD4+ T lenfositler</li>
+                        <li>Reverse transkriptaz: RNA → DNA</li>
+                        <li>Viral DNA → Konak genomuna entegrasyon</li>
+                        <li>Latent rezervuar oluşumu</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Doğal Seyir</h3>
+                    <div class="flowchart" style="flex-direction: column; gap: 10px;">
+                        <div class="flow-item" style="border-color: var(--accent-coral); width: 100%;"><strong style="color: var(--accent-coral);">📈 AKUT</strong><br><small style="color: var(--text-muted)">Viral yük ↑↑↑ &bull; Mononükleoz benzeri</small></div>
+                        <span class="flow-arrow" style="transform: rotate(90deg);">→</span>
+                        <div class="flow-item" style="border-color: var(--accent-3); width: 100%;"><strong style="color: var(--accent-3);">📊 KLİNİK LATANS</strong><br><small style="color: var(--text-muted)">CD4 yavaşça ↓ &bull; Yıllar sürebilir</small></div>
+                        <span class="flow-arrow" style="transform: rotate(90deg);">→</span>
+                        <div class="flow-item" style="border-color: var(--accent-1); width: 100%;"><strong style="color: var(--accent-1);">📉 AIDS</strong><br><small style="color: var(--text-muted)">CD4 &lt;200 &bull; Fırsatçı enfeksiyonlar</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AIDS Tanımlayıcı -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">💀</span> AIDS Tanımlayıcı Hastalıklar</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Kategori</th><th>Hastalık</th><th>CD4 Eşiği</th><th>Klinik İpucu</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="badge badge-teal">Protozoon</span></td><td>PCP (Pneumocystis)</td><td><span class="badge badge-coral">&lt;200</span></td><td>Kuru öksürük, bilateral buzlu cam</td></tr>
+                        <tr><td><span class="badge badge-teal">Protozoon</span></td><td>Toxoplazma ensefaliti</td><td><span class="badge badge-coral">&lt;100</span></td><td>Halkalı kontrast tutan lezyonlar</td></tr>
+                        <tr><td><span class="badge badge-gold">Fungal</span></td><td>Cryptococcal menenjit</td><td><span class="badge badge-coral">&lt;100</span></td><td>Baş ağrısı, yüksek BOS basıncı</td></tr>
+                        <tr><td><span class="badge badge-purple">Viral</span></td><td>CMV retiniti</td><td><span class="badge badge-coral">&lt;50</span></td><td>"Pizza pie" retina görünümü</td></tr>
+                        <tr><td><span class="badge badge-green">Malignite</span></td><td>Kaposi sarkomu</td><td>Herhangi</td><td>Mor-kırmızı nodüler lezyonlar</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- HIV Tanı + ART -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🧪</span> HIV — Tanı &amp; Tedavi</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="blue">Tanı Algoritması</h3>
+                    <ul>
+                        <li><strong>1.</strong> 4. Nesil Ag/Ab Combo Test (p24 + Ab)</li>
+                        <li><strong>2.</strong> Reaktif → HIV-1/HIV-2 ayrımı</li>
+                        <li><strong>3.</strong> Belirsiz → NAT (HIV-1 RNA)</li>
+                        <li><strong>4.</strong> Tanı sonrası: CD4 + Viral yük + Direnç</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">ART (Antiretroviral Tedavi)</h3>
+                    <div class="table-container" style="font-size: 0.95rem;">
+                        <table>
+                            <thead><tr><th>Sınıf</th><th>Örnekler</th></tr></thead>
+                            <tbody>
+                                <tr><td><span class="badge badge-teal">NRTI</span></td><td>Tenofovir, Emtrisitabin</td></tr>
+                                <tr><td><span class="badge badge-coral">NNRTI</span></td><td>Efavirenz, Rilpivirin</td></tr>
+                                <tr><td><span class="badge badge-gold">PI</span></td><td>Darunavir/r</td></tr>
+                                <tr><td><span class="badge badge-purple">INSTI ⭐</span></td><td>Dolutegravir, Biktegravir</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="success-box" style="margin-top: 10px;">
+                        <p>⭐ <strong>Tercih:</strong> INSTI bazlı (Biktarvy, Triumeq)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HIV Korunma -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🛡️</span> HIV Korunma</h2>
+            <div class="grid-3">
+                <div class="stat-card card-animate">
+                    <div class="icon">💊</div>
+                    <div class="number">PrEP</div>
+                    <div class="label">Pre-Exposure Profilaksi<br>TDF/FTC günlük veya on-demand</div>
+                </div>
+                <div class="stat-card card-animate">
+                    <div class="icon">🆘</div>
+                    <div class="number">PEP</div>
+                    <div class="label">Post-Exposure Profilaksi<br>72 saat içinde başla, 28 gün</div>
+                </div>
+                <div class="stat-card card-animate">
+                    <div class="icon">✅</div>
+                    <div class="number">U=U</div>
+                    <div class="label">Undetectable = Untransmittable<br>Tespit edilemez = Bulaştırmaz</div>
+                </div>
+            </div>
+            <div class="success-box" style="margin-top: 18px;">
+                <h4>✅ U=U</h4>
+                <p>ART ile viral yük &lt;200 kopya/mL olan kişi cinsel yolla HIV bulaştırmaz!</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- HPV -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🧬</span> HPV — Human Papillomavirus</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="green">Düşük Riskli (6, 11)</h3>
+                    <ul>
+                        <li><strong>Kondiloma akuminata</strong> (%90)</li>
+                        <li>Karnabahar benzeri siğiller</li>
+                        <li>Genellikle spontan geriler</li>
+                        <li><span class="badge badge-green">Kanser riski YOK</span></li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="coral">Yüksek Riskli (16, 18...)</h3>
+                    <ul>
+                        <li>Genellikle <strong>asemptomatik</strong></li>
+                        <li>CIN → <span class="badge badge-coral">SERVİKAL KANSER</span></li>
+                        <li>Anal, vulvar, orofarengeal kanser</li>
+                        <li>Tarama: Pap smear + HPV DNA</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="key-point" style="margin-top: 14px;">
+                <h4>💉 HPV Aşıları</h4>
+                <p><strong>9-valent Gardasil 9:</strong> Tip 6, 11, 16, 18, 31, 33, 45, 52, 58 → <strong>%90 servikal Ca koruması</strong><br>
+                9-14 yaş: 2 doz (0, 6-12 ay) | 15-26 yaş: 3 doz (0, 1-2, 6 ay) | 27-45 yaş: bireysel risk değerlendirmesi ile</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- GENİTAL HERPES -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🫧</span> Genital Herpes</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Genel</h3>
+                    <ul>
+                        <li><strong>Etken:</strong> HSV-1 ve HSV-2</li>
+                        <li>Latent enfeksiyon: Sakral ganglionda yaşam boyu</li>
+                        <li>Reaktivasyon: Stres, immünsupresyon</li>
+                        <li><span class="badge badge-coral">Asemptomatik viral saçılımda da bulaşır!</span></li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Primer vs Rekürren</h3>
+                    <div class="comparison" style="gap: 12px;">
+                        <div style="background: rgba(248,113,113,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(248,113,113,0.2);">
+                            <strong style="color: var(--accent-coral);">🔥 Primer</strong>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 6px;">Şiddetli, sistemik<br>Bilateral veziküller, 2-4 hafta</p>
+                        </div>
+                        <div style="background: rgba(0,212,170,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(0,212,170,0.2);">
+                            <strong style="color: var(--accent-4);">🔄 Rekürren</strong>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 6px;">Daha hafif, unilateral<br>3-5 gün, yılda 4-6 atak</p>
+                        </div>
+                    </div>
+                    <div class="key-point" style="margin-top: 12px;">
+                        <p><strong>Tedavi:</strong> Valasiklovir 1g 2x1 (primer) | 500mg 2x1 (rekürren) | Supresif: 500mg-1g/gün</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VULVOVAJİNAL KANDİDİYAZİS -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🍄</span> Vulvovajinal Kandidiyazis (VVK)</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="gold">Etiyoloji ve Klinik</h3>
+                    <ul>
+                        <li>Etken: <strong><em>Candida albicans</em></strong> (%85-90)</li>
+                        <li>Non-albicans türler: <em>C. glabrata, C. tropicalis</em></li>
+                        <li><strong>Predispozan:</strong> Antibiyotik, DM, gebelik, immünsupresyon, KOK</li>
+                        <li>Kadınların <strong>%75</strong>'i yaşamda en az 1 kez yaşar</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 12px;">
+                        <h4>Klinik Bulgular</h4>
+                        <p><strong>Beyaz, kesekağıdı kıvamında akıntı</strong><br>
+                        Vulvar kaşıntı, yanma, eritem<br>
+                        Disparoni, eksternal dizüri<br>
+                        Vajinal pH <strong>normal (&lt;4.5)</strong></p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Tanı ve Tedavi</h3>
+                    <div class="key-point">
+                        <h4>🔍 Tanı</h4>
+                        <p><strong>Islak preparat + %10 KOH:</strong> Psödohifler, tomurcuklanan maya<br>
+                        Vajinal pH &lt;4.5 (BV ve Trikomonasta yükselir)<br>
+                        Kültür: Tekrarlayan/dirençli olgularda</p>
+                    </div>
+                    <div class="success-box">
+                        <h4>✅ Tedavi</h4>
+                        <p><strong>Komplike olmayan:</strong> Flukonazol 150mg oral tek doz<br>
+                        veya Topikal klotrimazol krem/ovül 7 gün<br>
+                        <strong>Rekürren VVK (≥4 atak/yıl):</strong> Flukonazol haftalık, 6 ay</p>
+                    </div>
+                    <div class="danger-box">
+                        <h4>🤰 Gebelikte</h4>
+                        <p>Gebelikte ilk tercih <strong>topikal azoller</strong><br>
+                        Oral flukonazol rutin önerilmez (yüksek doz/uzun süre teratojen)<br>
+                        → <strong>Klotrimazol ovül, 7 gün</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BAKTERİYEL VAJİNOZİS -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🔬</span> Bakteriyel Vajinozis (BV)</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="blue">Etiyoloji ve Klinik</h3>
+                    <ul>
+                        <li><strong>En sık vajinit nedeni</strong></li>
+                        <li>Normal laktobasil florası azalır → <em>Gardnerella vaginalis</em>, anaeroblar artar</li>
+                        <li><strong>CYBH değildir</strong> — partner tedavisi gerekmez</li>
+                        <li>İnce, gri-beyaz, homojen, <strong>balıksı kokulu</strong> akıntı</li>
+                        <li>Kaşıntı genellikle <strong>yok</strong> (VVK'dan farkı)</li>
+                    </ul>
+                    <div class="key-point" style="margin-top: 12px;">
+                        <h4>🔍 Tanı — Amsel Kriterleri (≥3/4)</h4>
+                        <p><strong>1.</strong> Homojen, ince akıntı<br>
+                        <strong>2.</strong> Vajinal pH &gt;4.5<br>
+                        <strong>3.</strong> Whiff test (+) (KOH ile balıksı koku)<br>
+                        <strong>4.</strong> Clue cells (ıslak preparat)<br>
+                        <em>Altın standart: Nugent skoru (gram boyama)</em></p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">Tedavi ve Gebelik</h3>
+                    <div class="success-box">
+                        <h4>✅ Tedavi</h4>
+                        <p><strong>Metronidazol 500mg 2x1, 7 gün</strong> (oral)<br>
+                        veya Vajinal metronidazol jel 5 gün<br>
+                        veya Vajinal klindamisin krem 7 gün</p>
+                    </div>
+                    <div class="warning-box">
+                        <h4>🤰 Gebelikte Önemi</h4>
+                        <p>Semptomatik BV tedavi edilmelidir<br>
+                        <strong>Preterm doğum</strong> riski ↑<br>
+                        <strong>PPROM</strong> riski ↑<br>
+                        Koryoamnionit riski ↑<br>
+                        Tedavi: Metronidazol oral (gebelikte güvenli)</p>
+                    </div>
+                    <div class="key-point" style="margin-top: 8px;">
+                        <h4>⚖️ Vajinit Ayırıcı Tanı</h4>
+                        <p><strong>BV:</strong> pH ↑, balıksı koku, clue cells<br>
+                        <strong>VVK:</strong> pH normal, kesekağıdı akıntı, psödohif<br>
+                        <strong>Triko:</strong> pH ↑, köpüklü yeşil akıntı, hareketli trikomonad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TRİKOMONİAZİS -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🔬</span> Trikomoniazis</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="green">Genel Bilgiler</h3>
+                    <ul>
+                        <li>Etken: <strong><em>Trichomonas vaginalis</em></strong> (protozoon)</li>
+                        <li><strong>En sık</strong> tedavi edilebilir CYBH (dünyada ~156M yeni vaka/yıl)</li>
+                        <li>Bulaş: Cinsel temas (fomitlerle nadir)</li>
+                        <li>İnkübasyon: 5-28 gün</li>
+                        <li>Erkeklerin çoğu <strong>asemptomatik taşıyıcı</strong></li>
+                    </ul>
+                    <div class="key-point" style="margin-top: 12px;">
+                        <h4>🔍 Tanı</h4>
+                        <p><strong>Islak preparat:</strong> Hareketli trikomonadlar (sensitivite %60-70)<br>
+                        <strong>NAAT (PCR):</strong> En duyarlı yöntem (%95+)<br>
+                        Vajinal pH &gt;4.5 | "Çilek serviks" görünümü</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="pink">Klinik ve Tedavi</h3>
+                    <div class="warning-box">
+                        <h4>Kadınlarda Bulgular</h4>
+                        <p><strong>Sarı-yeşil, köpüklü, kötü kokulu akıntı</strong><br>
+                        Vulvar kaşıntı ve irritasyon<br>
+                        Disparoni, dizüri<br>
+                        <strong>"Çilek serviks"</strong> (punktat hemorajiler)</p>
+                    </div>
+                    <div class="success-box">
+                        <h4>✅ Tedavi</h4>
+                        <p><strong>Kadın:</strong> Metronidazol 500mg 2x1, 7 gün (tercih)<br>
+                        <strong>Erkek:</strong> Metronidazol 2g tek doz<br>
+                        <em>Partner tedavisi ZORUNLU!</em></p>
+                    </div>
+                    <div class="danger-box">
+                        <h4>⚠️ Gebelikte</h4>
+                        <p>Preterm doğum ve düşük doğum ağırlığı riski ↑<br>
+                        Tedavi: <strong>Metronidazol 500mg 2x1, 7 gün</strong> (tercih edilen)<br>
+                        HIV bulaş riskini <strong>2-3 kat</strong> artırır!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- MOLLUSKUM KONTAGİOZUM -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">⚪</span> Molluskum Kontagiozum</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="purple">Genel Bilgiler</h3>
+                    <ul>
+                        <li>Etken: <strong>Molluscipoxvirus</strong> (Poxviridae ailesi)</li>
+                        <li>Bulaş: Direkt deri teması, cinsel temas, oto-inokülasyon</li>
+                        <li>İnkübasyon: 2-6 hafta</li>
+                        <li>Çocuklarda yaygın (cinsel olmayan bulaş)</li>
+                        <li>Erişkinde genital bölge → <strong>CYBH</strong> olarak değerlendir</li>
+                    </ul>
+                    <div class="key-point" style="margin-top: 12px;">
+                        <h4>🔍 Klinik Tanı</h4>
+                        <p><strong>Umblike (göbekli) papüller</strong> — 2-5mm çapında<br>
+                        Sedef beyazı, yarı saydam, sert<br>
+                        Sıkıldığında beyaz, peynir kıvamında materyal<br>
+                        İmmünsupresif hastalarda dev ve yaygın lezyonlar</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="gold">Tedavi ve Ayırıcı Tanı</h3>
+                    <div class="success-box">
+                        <h4>✅ Tedavi Seçenekleri</h4>
+                        <p><strong>Kriyoterapi</strong> (sıvı nitrojen) — en sık<br>
+                        <strong>Küretaj</strong> (küçük küret ile)<br>
+                        <strong>Topikal:</strong> Podofilotoksin, Imiquimod %5, KOH %10<br>
+                        İmmünkompetan hastada spontan gerileme (6-12 ay)</p>
+                    </div>
+                    <div class="warning-box">
+                        <h4>⚖️ Ayırıcı Tanı</h4>
+                        <p>Kondiloma akuminata (HPV) — karnabahar tarzı<br>
+                        Follikülit — etrafında eritem<br>
+                        Keratoakantom<br>
+                        <strong>HIV (+) hastada:</strong> Kriptokokkoz deri lezyonları!</p>
+                    </div>
+                    <div class="key-point" style="margin-top: 8px;">
+                        <p>💡 <strong>Cinsel partner muayenesi</strong> ve <strong>koenfeksiyon taraması</strong> unutulmamalı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PID & TUBO-OVARİAN APSE -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🔥</span> Pelvik İnflamatuvar Hastalık (PID)</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="coral">Etiyoloji ve Klinik</h3>
+                    <ul>
+                        <li><strong>En sık etkenler:</strong></li>
+                        <li style="padding-left: 36px;"><em>N. gonorrhoeae</em> + <em>C. trachomatis</em> (%50-65)</li>
+                        <li style="padding-left: 36px;">Anaeroblar (Bacteroides, Peptostreptococcus)</li>
+                        <li style="padding-left: 36px;">Mikoplazma, E. coli</li>
+                        <li><strong>Risk faktörleri:</strong> Genç yaş, çoklu partner, RİA, önceki PID</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 12px;">
+                        <h4>Klinik Bulgular</h4>
+                        <p><strong>Alt karın ağrısı</strong> (bilateral)<br>
+                        Anormal vajinal akıntı<br>
+                        Ateş (&gt;38.3°C)<br>
+                        Servikal hareket hassasiyeti (CMT/Chandelier sign)<br>
+                        Adneksiyel hassasiyet</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>🔍 Tanı Kriterleri (CDC)</h4>
+                        <p><strong>Minimum:</strong> Uterin/adneksiyel/CMT hassasiyet<br>
+                        <strong>Ek:</strong> Ateş, CRP/ESR ↑, servikal Gonore/Klamidya (+)<br>
+                        <strong>Kesin:</strong> Laparoskopi, endometrial biyopsi, USG/MRI</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Tedavi Rejimleri</h3>
+                    <div class="table-container" style="font-size: 0.95rem;">
+                        <table>
+                            <thead><tr><th>Durum</th><th>Tedavi</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Ayaktan (Hafif-Orta)</strong></td><td><strong>Seftriakson 500mg IM tek doz</strong><br>+ Doksisiklin 100mg 2x1, 14 gün<br>+ Metronidazol 500mg 2x1, 14 gün (rutin eklenmesi önerilir)</td></tr>
+                                <tr><td><strong>Yatarak (Ağır)</strong></td><td><strong>Sefoksitin 2g IV/6saat</strong><br>+ Doksisiklin 100mg IV/PO 2x1<br><em>veya</em> Klindamisin + Gentamisin IV</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="danger-box" style="margin-top: 12px;">
+                        <h4>🚨 Yatış Endikasyonları</h4>
+                        <p>Cerrahi acil ekarte edilemiyor<br>
+                        Oral tedaviye yanıtsızlık (48-72 saat)<br>
+                        <strong>Tubo-ovaryan apse (TOA)</strong><br>
+                        Gebelik | Ağır klinik tablo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOA & PID Komplikasyonları -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">⚠️</span> Tubo-Ovaryan Apse &amp; PID Komplikasyonları</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="coral">Tubo-Ovaryan Apse (TOA)</h3>
+                    <ul>
+                        <li>PID'in en ciddi komplikasyonu</li>
+                        <li><strong>Polimikrobiyal</strong> (anaeroblar ön planda)</li>
+                        <li>Yüksek ateş, şiddetli pelvik ağrı, kitle</li>
+                    </ul>
+                    <div class="key-point" style="margin-top: 12px;">
+                        <h4>🔍 Tanı</h4>
+                        <p><strong>TV-USG:</strong> Kompleks adneksiyel kitle, internal ekojeniteler<br>
+                        <strong>BT/MRI:</strong> Rim-enhancing kitle, septasyonlar<br>
+                        Lökositoz, CRP/ESR ↑↑</p>
+                    </div>
+                    <div class="warning-box" style="margin-top: 12px;">
+                        <h4>💊 Tedavi</h4>
+                        <p><strong>Geniş spektrumlu IV antibiyotik</strong><br>
+                        Klindamisin 900mg IV/8saat + Gentamisin<br>
+                        veya Ampisilin-Sulbaktam 3g IV/6saat<br>
+                        <strong>%70-75 antibiyotik ile yanıt</strong></p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="pink">Komplikasyonlar &amp; Uzun Dönem Sonuçlar</h3>
+                    <div class="danger-box">
+                        <h4>🚨 Acil: TOA Rüptürü</h4>
+                        <p>Ani şiddetli ağrı, peritonit, septik şok<br>
+                        <strong>ACİL CERRAHİ</strong> (laparotomi/laparoskopi)<br>
+                        Mortalite: %5-10 (tedavisiz çok daha yüksek)</p>
+                    </div>
+                    <div class="warning-box">
+                        <h4>Cerrahi Endikasyonlar</h4>
+                        <p>48-72 saat IV antibiyotiğe yanıtsızlık<br>
+                        TOA &gt;8-10 cm<br>
+                        TOA rüptürü şüphesi<br>
+                        Perkütan/transvajinal drenaj alternatif olabilir</p>
+                    </div>
+                    <div class="danger-box" style="margin-top: 8px;">
+                        <h4>⏳ Uzun Dönem Sonuçlar</h4>
+                        <p><strong>İnfertilite:</strong> 1 PID atağı → %8, 3+ atak → %40-50<br>
+                        <strong>Ektopik gebelik:</strong> 6-10x risk artışı<br>
+                        <strong>Kronik pelvik ağrı:</strong> %20-30<br>
+                        <strong>Tekrarlayan PID:</strong> %20-25</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- CYBH VAKA 1: SİFİLİZ -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up" style="justify-content: center;">
+            <h2><span class="emoji">📋</span> Klinik Vaka — CYBH</h2>
+            <div class="case-container" data-case-id="case-sif">
+                <div class="case-header">
+                    <div class="case-icon">👨‍⚕️</div>
+                    <div class="case-title">Vaka: 32 yaşında erkek hasta<small>Dermatoloji polikliniğine başvuru</small></div>
+                </div>
+                <div class="case-info">
+                    <div class="case-item"><div class="case-label">Şikayet</div><div class="case-value">Gövde ve avuç içlerinde döküntü (2 hafta)</div></div>
+                    <div class="case-item"><div class="case-label">Muayene</div><div class="case-value">Palmar/plantar makülopapüler döküntü, yaygın LAP</div></div>
+                    <div class="case-item"><div class="case-label">Öykü</div><div class="case-value">3 ay önce genital bölgede "kendiliğinden iyileşen yara"</div></div>
+                    <div class="case-item"><div class="case-label">Laboratuvar</div><div class="case-value">RPR: Reaktif (1:64), FTA-ABS: (+)</div></div>
+                </div>
+                <div class="case-question-box"><strong>Soru:</strong> Tanınız nedir? Hangi evrededir? Tedavi planınız?</div>
+                <button class="reveal-btn" onclick="revealCase('case-sif')">Cevabı Göster</button>
+                <div class="case-answer" id="answer-case-sif">
+                    <h4>✅ Cevap</h4>
+                    <p><strong>Tanı: Sekonder Sifiliz</strong><br>
+                    <strong>1.</strong> Palmar/plantar döküntü + yaygın LAP = Sekonder sifiliz patognomonik<br>
+                    <strong>2.</strong> 3 ay önce kendiliğinden iyileşen yara = Primer şankr (tedavisiz geçmiş)<br>
+                    <strong>3.</strong> RPR yüksek titrede reaktif + FTA-ABS (+) = Doğrulanmış sifiliz<br>
+                    <strong>4.</strong> Tedavi: <strong>Benzatin Penisilin G 2.4 MU IM tek doz</strong><br>
+                    <strong>5.</strong> HIV testi, partner bildirimi, 6-12 ay RPR takibi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CYBH VAKA 2: PID -->
+        <div class="slide content-slide" data-anim="anim-fade" style="justify-content: center;">
+            <h2><span class="emoji">📋</span> Klinik Vaka — PID</h2>
+            <div class="case-container" data-case-id="case-pid">
+                <div class="case-header">
+                    <div class="case-icon">👩‍⚕️</div>
+                    <div class="case-title">Vaka: 22 yaşında kadın hasta<small>Acil servise başvuru</small></div>
+                </div>
+                <div class="case-info">
+                    <div class="case-item"><div class="case-label">Şikayet</div><div class="case-value">Alt karın ağrısı, ateş (38.5°C), 3 gün</div></div>
+                    <div class="case-item"><div class="case-label">Jinekolojik Muayene</div><div class="case-value">Servikal hareket hassasiyeti (+), bilateral adneksiyel hassasiyet</div></div>
+                    <div class="case-item"><div class="case-label">Laboratuvar</div><div class="case-value">CRP: 85 mg/L, Lök: 14.000, Servikal NAAT: Klamidya (+)</div></div>
+                    <div class="case-item"><div class="case-label">USG</div><div class="case-value">Sol adneksiyel 6cm kompleks kistik kitle</div></div>
+                </div>
+                <div class="case-question-box"><strong>Soru:</strong> Tanınız nedir? Ayaktan mı yatarak mı tedavi? Rejiminiz?</div>
+                <button class="reveal-btn" onclick="revealCase('case-pid')">Cevabı Göster</button>
+                <div class="case-answer" id="answer-case-pid">
+                    <h4>✅ Cevap</h4>
+                    <p><strong>Tanı: PID + Tubo-Ovaryan Apse (TOA)</strong><br>
+                    <strong>1.</strong> CMT (+) + adneksiyel hassasiyet + ateş + CRP ↑ = PID<br>
+                    <strong>2.</strong> USG'de 6cm kompleks kistik kitle = TOA<br>
+                    <strong>3.</strong> TOA varlığında → <strong>YATIŞ ENDİKASYONU</strong><br>
+                    <strong>4.</strong> Tedavi: <strong>Sefoksitin 2g IV/6saat + Doksisiklin 100mg 2x1</strong><br>
+                    <strong>5.</strong> 48-72 saatte yanıt değerlendirmesi, yanıtsızsa cerrahi/drenaj<br>
+                    <strong>6.</strong> Partner tedavisi + Gonore/HIV taraması</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CYBH QUIZ: Çoktan Seçmeli -->
+        <div class="slide content-slide" data-anim="anim-zoom" style="justify-content: center;">
+            <h2><span class="emoji">🧠</span> Quiz — CYBH</h2>
+            <div class="quiz-container" data-quiz-id="q-cybh1">
+                <div class="quiz-question"><span class="q-number">Q</span> 20 yaşında kadın hastada sarı-yeşil, köpüklü, kötü kokulu vajinal akıntı ve vulvar kaşıntı mevcut. Spekulumda "çilek serviks" görünümü saptanıyor. En olası tanı ve tedavi nedir?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q-cybh1')" data-correct="false"><span class="option-letter">A</span><span>Bakteriyel vajinoz — Metronidazol</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q-cybh1')" data-correct="false"><span class="option-letter">B</span><span>Vulvovajinal kandidiyazis — Flukonazol</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true, 'q-cybh1')" data-correct="true"><span class="option-letter">C</span><span>Trikomoniazis — Metronidazol 500mg 2x1, 7 gün</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q-cybh1')" data-correct="false"><span class="option-letter">D</span><span>Gonore — Seftriakson IM</span></div>
+                </div>
+                <div class="quiz-feedback" id="feedback-q-cybh1"></div>
+            </div>
+        </div>
+
+        <!-- CYBH QUIZ 2: D/Y -->
+        <div class="slide content-slide" data-anim="anim-fade" style="justify-content: center;">
+            <h2><span class="emoji">✅</span> Doğru mu Yanlış mı? — CYBH</h2>
+            <div class="quiz-container">
+                <div class="tf-statements">
+                    <div class="tf-row" id="tf-c1"><span class="tf-text">Gonore tedavisinde florokinolonlar hâlâ ilk seçenektir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-c1')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-c1')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-c2"><span class="tf-text">Sifilizde ağrısız genital ülser ve bilateral ağrısız LAP tipiktir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-c2')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-c2')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-c3"><span class="tf-text">PID'de en sık etkenler N. gonorrhoeae ve C. trachomatis'tir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-c3')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-c3')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-c4"><span class="tf-text">Klamidya tedavisinde azitromisin artık doksisikline tercih edilmektedir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-c4')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-c4')">Yanlış</button></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BÖLÜM: CYBH TANI & TEDAVİ -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide blue" data-anim="anim-zoom">
+            <span class="section-number">05</span>
+            <div class="section-icon">🔎</div>
+            <h2>Tanı &amp; Tedavi Yaklaşımı</h2>
+            <p class="section-subtitle">CYBH'de Genel Prensipler</p>
+        </div>
+
+        <!-- 5P Anamnez -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🩺</span> CYBH Anamnezi — 5P</h2>
+            <div class="mnemonic-box">
+                <h3>5P Mnemonik</h3>
+                <div class="mnemonic-letters">
+                    <div class="mnemonic-letter">P</div>
+                    <div class="mnemonic-letter">P</div>
+                    <div class="mnemonic-letter">P</div>
+                    <div class="mnemonic-letter">P</div>
+                    <div class="mnemonic-letter">P</div>
+                </div>
+                <div class="mnemonic-meanings">
+                    <div><strong style="color: var(--accent-teal);">Partners</strong><small style="color: var(--text-muted);">Partner sayısı/cinsiyet</small></div>
+                    <div><strong style="color: var(--accent-coral);">Practices</strong><small style="color: var(--text-muted);">Cinsel pratikler</small></div>
+                    <div><strong style="color: var(--accent-3);">Past STIs</strong><small style="color: var(--text-muted);">Önceki CYBH</small></div>
+                    <div><strong style="color: var(--accent-5);">Pregnancy</strong><small style="color: var(--text-muted);">Gebelik planı</small></div>
+                    <div><strong style="color: var(--accent-4);">Protection</strong><small style="color: var(--text-muted);">Korunma</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ülser Ayırıcı Tanı -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">📋</span> Ülseratif Lezyonlar — Ayırıcı Tanı</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Özellik</th><th>Sifiliz</th><th>Herpes</th><th>Şankroid</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Ülser sayısı</strong></td><td>Tek</td><td>Çok sayıda</td><td>Tek/çok</td></tr>
+                        <tr><td><strong>Ağrı</strong></td><td><span class="badge badge-green">Ağrısız</span></td><td><span class="badge badge-coral">Ağrılı</span></td><td><span class="badge badge-coral">ÇOK ağrılı</span></td></tr>
+                        <tr><td><strong>Kenar</strong></td><td>Düzenli, sert</td><td>Düzensiz</td><td>Kemirilmiş</td></tr>
+                        <tr><td><strong>Taban</strong></td><td>Temiz</td><td>Eritematöz</td><td>Nekrotik</td></tr>
+                        <tr><td><strong>LAP</strong></td><td>Bilateral, ağrısız</td><td>Bilateral, hassas</td><td>Unilateral, ağrılı bubo</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="success-box" style="margin-top: 14px;">
+                <p>💡 <strong>Ağrısız ülser = Sifiliz düşün!</strong> | <strong>Ağrılı veziküller = Herpes düşün!</strong></p>
+            </div>
+        </div>
+
+        <!-- Tedavi Prensipleri -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">📝</span> Tedavi Prensipleri &amp; Korunma</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="teal">Temel İlkeler</h3>
+                    <ul>
+                        <li><strong>Ampirik tedavi:</strong> Sonuç beklenmeden başla</li>
+                        <li><strong>Partner tedavisi:</strong> 60-90 gün içindeki tüm partnerler</li>
+                        <li><strong>Koenfeksiyon taraması:</strong> Bir CYBH varsa diğerlerini tara</li>
+                        <li><strong>Test-of-cure:</strong> Farengeal gonore 7-14 gün, Klamidya 3-4 hafta</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">Korunma</h3>
+                    <div class="grid-2" style="gap: 10px;">
+                        <div class="stat-card" style="padding: 14px;">
+                            <div class="icon" style="font-size: 1.8rem;">🔒</div>
+                            <div class="label" style="font-size: 0.95rem;"><strong>Kondom</strong><br>%80-90 koruma</div>
+                        </div>
+                        <div class="stat-card" style="padding: 14px;">
+                            <div class="icon" style="font-size: 1.8rem;">💉</div>
+                            <div class="label" style="font-size: 0.95rem;"><strong>Aşı</strong><br>HPV + HBV</div>
+                        </div>
+                        <div class="stat-card" style="padding: 14px;">
+                            <div class="icon" style="font-size: 1.8rem;">💊</div>
+                            <div class="label" style="font-size: 0.95rem;"><strong>PrEP</strong><br>HIV profilaksi</div>
+                        </div>
+                        <div class="stat-card" style="padding: 14px;">
+                            <div class="icon" style="font-size: 1.8rem;">🔬</div>
+                            <div class="label" style="font-size: 0.95rem;"><strong>Tarama</strong><br>Erken tanı</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ============================================================ -->
+        <!-- BÖLÜM: GEBELİKTE ENFEKSİYON -->
+        <!-- ============================================================ -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide pink" data-anim="anim-zoom">
+            <span class="section-number">06</span>
+            <div class="section-icon">🤰</div>
+            <h2>Gebelikte Enfeksiyon</h2>
+            <p class="section-subtitle">Maternal-Fetal Tıp Perspektifi</p>
+        </div>
+
+        <!-- Neden Önemli -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🔬</span> Neden Bu Kadar Önemli?</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Maternal &amp; Obstetrik Etkiler</h3>
+                    <ul>
+                        <li>Maternal morbidite ve mortalite artışı</li>
+                        <li>Sepsis riski</li>
+                        <li>Preterm doğum</li>
+                        <li>PPROM (Erken membran rüptürü)</li>
+                        <li>Koryoamnionit</li>
+                        <li>İntrauterin fetal ölüm</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Fetal &amp; Neonatal Etkiler</h3>
+                    <ul>
+                        <li>Konjenital anomaliler</li>
+                        <li>İntrauterin gelişme geriliği (IUGR)</li>
+                        <li>Düşük doğum ağırlığı</li>
+                        <li>Neonatal sepsis</li>
+                        <li>Uzun dönem nörogelişimsel sekeller</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 14px;">
+                        <h4>⚠️ Kritik Nokta</h4>
+                        <p><strong>İlk trimester</strong> enfeksiyonları en ciddi fetal hasara neden olur — Organogenez dönemi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulaş Yolları -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🔄</span> Fetal Enfeksiyon Bulaş Yolları</h2>
+            <div class="flowchart">
+                <div class="flow-item highlight stagger"><strong>Transplasental</strong><br><small style="color: var(--text-muted)">Kan yoluyla</small></div>
+                <span class="flow-arrow stagger">→</span>
+                <div class="flow-item stagger"><strong>Asendan</strong><br><small style="color: var(--text-muted)">Vaginal yoldan</small></div>
+                <span class="flow-arrow stagger">→</span>
+                <div class="flow-item stagger"><strong>İntrapartum</strong><br><small style="color: var(--text-muted)">Doğum sırasında</small></div>
+                <span class="flow-arrow stagger">→</span>
+                <div class="flow-item stagger"><strong>Postpartum</strong><br><small style="color: var(--text-muted)">Emzirme ile</small></div>
+            </div>
+            <div class="grid-2" style="margin-top: 16px;">
+                <div class="card card-animate">
+                    <h3 class="pink">🩸 Transplasental (Hematojen)</h3>
+                    <ul>
+                        <li>CMV, Rubella, Toxoplasma</li>
+                        <li>Parvovirus B19, HIV</li>
+                        <li>Sifiliz, Listeria</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="gold">⬆️ Asendan Yol</h3>
+                    <ul>
+                        <li>Grup B Streptokok</li>
+                        <li>E. coli, HSV</li>
+                        <li>Özellikle membran rüptürü sonrası</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- BÖLÜM: TORCH -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide purple" data-anim="anim-zoom">
+            <span class="section-number">07</span>
+            <div class="section-icon">🔥</div>
+            <h2>TORCH Enfeksiyonları</h2>
+            <p class="section-subtitle">Perinatal Enfeksiyonların Önemli Grubu</p>
+        </div>
+
+        <!-- TORCH Açılım -->
+        <div class="slide content-slide" data-anim="anim-flip">
+            <h2><span class="emoji">🔥</span> TORCH Nedir?</h2>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 20px;">Fetüs ve yenidoğanda ciddi hastalığa yol açabilen perinatal enfeksiyonlar grubu</p>
+            <div class="torch-container">
+                <div class="torch-item stagger"><span class="torch-letter">T</span><span class="torch-name"><strong>Toxoplasma gondii</strong></span></div>
+                <div class="torch-item stagger"><span class="torch-letter">O</span><span class="torch-name"><strong>Other</strong> — Sifiliz, Varicella, Parvovirus B19, HIV, Hepatit B</span></div>
+                <div class="torch-item stagger"><span class="torch-letter">R</span><span class="torch-name"><strong>Rubella</strong> (Kızamıkçık)</span></div>
+                <div class="torch-item stagger"><span class="torch-letter">C</span><span class="torch-name"><strong>Cytomegalovirus</strong> (CMV)</span></div>
+                <div class="torch-item stagger"><span class="torch-letter">H</span><span class="torch-name"><strong>Herpes Simplex Virus</strong> (HSV)</span></div>
+            </div>
+        </div>
+
+        <!-- TOXOPLASMA -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🐱</span> Toxoplasmosis</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Etiyoloji ve Bulaş</h3>
+                    <ul>
+                        <li>Etken: <em>Toxoplasma gondii</em> (protozoon)</li>
+                        <li>Az pişmiş/çiğ et tüketimi</li>
+                        <li>Kedi dışkısı ile temas</li>
+                        <li>Kontamine toprak/su</li>
+                    </ul>
+                    <div class="key-point" style="margin-top: 12px;">
+                        <h4>💡 Maternal Bulgular</h4>
+                        <p><strong>%90 asemptomatik</strong><br>Gripal sendrom, halsizlik, LAP</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Konjenital Toxoplasmosis</h3>
+                    <div class="triad-box">
+                        <h4>Klasik Triad</h4>
+                        <div class="triad-items">
+                            <div class="triad-item"><span class="icon">👁️</span> Korioretinit</div>
+                            <div class="triad-item"><span class="icon">🧠</span> İntrakranial kalsifikasyon</div>
+                            <div class="triad-item"><span class="icon">💧</span> Hidrosefali</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <h4>⚠️ Trimester ve Risk</h4>
+                        <p><strong>1. trim:</strong> Bulaş düşük (%15), Şiddet yüksek<br><strong>3. trim:</strong> Bulaş yüksek (%65), Şiddet düşük</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toxoplasma Tedavi -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">💊</span> Toxoplasmosis — Tanı ve Tedavi</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Tanı</h3>
+                    <ul>
+                        <li><strong>Seroloji:</strong></li>
+                        <li style="padding-left: 36px;">IgM (+), IgG (-) → Akut enfeksiyon</li>
+                        <li style="padding-left: 36px;">IgM (+), IgG (+) → Yakın zamanlı</li>
+                        <li style="padding-left: 36px;">IgM (-), IgG (+) → Geçirilmiş</li>
+                        <li><strong>IgG Avidite:</strong> Düşük → Son 3-4 ay</li>
+                        <li><strong>Amniyosentez PCR:</strong> 18. haftadan sonra</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">Tedavi</h3>
+                    <div class="success-box">
+                        <h4>Spiramisin</h4>
+                        <p>Maternal-fetal geçişi azaltır<br>Doz: 3x1 gr/gün<br>Fetal enfeksiyon doğrulanana kadar</p>
+                    </div>
+                    <div class="warning-box">
+                        <h4>Pirimetamin + Sulfadiazin + Folinik asit</h4>
+                        <p>Fetal enfeksiyon doğrulandığında<br>18. haftadan sonra başlanır</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ: Toxoplasma -->
+        <div class="slide content-slide" data-anim="anim-zoom" style="justify-content: center;">
+            <h2><span class="emoji">🧠</span> Quiz — Toxoplasmosis</h2>
+            <div class="quiz-container" data-quiz-id="q1">
+                <div class="quiz-question"><span class="q-number">1</span> Toxoplasmosis'in klasik triadı hangisidir?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')" data-correct="false"><span class="option-letter">A</span><span>Sağırlık, katarakt, kardiyak defekt</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true, 'q1')" data-correct="true"><span class="option-letter">B</span><span>Korioretinit, intrakranial kalsifikasyon, hidrosefali</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')" data-correct="false"><span class="option-letter">C</span><span>Hepatosplenomegali, sarılık, peteşi</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')" data-correct="false"><span class="option-letter">D</span><span>Mikrosefali, sağırlık, korioretinit</span></div>
+                </div>
+                <div class="quiz-feedback" id="feedback-q1"></div>
+            </div>
+        </div>
+
+        <!-- RUBELLA -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🔴</span> Rubella (Kızamıkçık)</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Genel</h3>
+                    <ul>
+                        <li>Etken: Rubella virüsü (Togaviridae)</li>
+                        <li>Bulaş: Damlacık yoluyla</li>
+                        <li>İnkübasyon: 14-21 gün</li>
+                        <li>Makülopapüler döküntü</li>
+                        <li><strong>Posterior auricular LAP</strong></li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Konjenital Rubella Sendromu</h3>
+                    <div class="triad-box" style="border-color: var(--accent-1); background: linear-gradient(135deg, rgba(255,107,157,0.12), rgba(196,69,105,0.12));">
+                        <h4 style="color: var(--accent-1);">Klasik Triad</h4>
+                        <div class="triad-items">
+                            <div class="triad-item"><span class="icon">👂</span> Sensorinöral işitme kaybı</div>
+                            <div class="triad-item"><span class="icon">👁️</span> Katarakt</div>
+                            <div class="triad-item"><span class="icon">❤️</span> Kardiyak defektler</div>
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <h4>⚠️ Gestasyonel Yaş ve Risk</h4>
+                        <p><strong>&lt;12 hafta: %80-90</strong> konjenital enfeksiyon<br>13-16 hf: %50 | &gt;16 hf: Çok düşük</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CMV -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🦠</span> Cytomegalovirus (CMV)</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Epidemiyoloji</h3>
+                    <div class="key-point" style="background: var(--gradient-1); border: none;">
+                        <h4 style="color: white;">🥇 En Sık Konjenital Enfeksiyon!</h4>
+                        <p style="color: rgba(255,255,255,0.9);">Canlı doğumların %0.5-2'si</p>
+                    </div>
+                    <ul style="margin-top: 14px;">
+                        <li>Primer enfeksiyonda fetal geçiş: %30-40</li>
+                        <li>Reaktivasyon/reenfeksiyonda: %1-2</li>
+                        <li>Bulaş: Tükürük, idrar, cinsel temas</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Konjenital CMV</h3>
+                    <ul>
+                        <li><strong>%90 doğumda asemptomatik</strong></li>
+                        <li>Hepatosplenomegali, sarılık</li>
+                        <li>Peteşi/purpura ("blueberry muffin")</li>
+                        <li><strong style="color: var(--accent-5);">Periventriküler kalsifikasyonlar</strong></li>
+                        <li>Mikrosefali, ventrikulomegali</li>
+                    </ul>
+                    <div class="warning-box">
+                        <h4>⚠️ Uzun Dönem Sekeller</h4>
+                        <p>👂 <strong>Sensorinöral işitme kaybı</strong> (en sık!)<br>🧠 Nörogelişimsel gerilik</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz 2 — D/Y -->
+        <div class="slide content-slide" data-anim="anim-fade" style="justify-content: center;">
+            <h2><span class="emoji">✅</span> Doğru mu Yanlış mı?</h2>
+            <div class="quiz-container">
+                <div class="tf-statements">
+                    <div class="tf-row" id="tf-2a"><span class="tf-text">CMV, en sık görülen konjenital enfeksiyon etkenidir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-2a')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-2a')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-2b"><span class="tf-text">Rubella'da kalsifikasyonlar periventriküler dağılım gösterir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-2b')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-2b')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-2c"><span class="tf-text">CRS'nin en sık bulgusu sensorinöral işitme kaybıdır.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-2c')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-2c')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-2d"><span class="tf-text">CMV'de kalsifikasyonlar yaygın (diffüz) dağılım gösterir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-2d')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-2d')">Yanlış</button></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HSV Gebelik -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">💊</span> HSV ve Gebelik</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Bulaş ve Risk</h3>
+                    <ul>
+                        <li>Transplasental (nadir, %5)</li>
+                        <li><strong style="color: var(--accent-1);">İntrapartum (%85-90)</strong> — en sık</li>
+                        <li>Postnatal (%5-10)</li>
+                    </ul>
+                    <div class="warning-box">
+                        <h4>⚠️ Bulaş Riski</h4>
+                        <p><strong>Primer (3.trim):</strong> %30-50<br><strong>Rekürren:</strong> %1-3</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Neonatal Herpes &amp; Yönetim</h3>
+                    <div class="timeline" style="padding-left: 28px;">
+                        <div class="timeline-item stagger" style="margin-bottom: 10px;"><h4>1. SEM (Deri-Göz-Ağız)</h4><p>En iyi prognoz</p></div>
+                        <div class="timeline-item stagger" style="margin-bottom: 10px;"><h4>2. SSS Hastalığı</h4><p>Ensefalit, nöbet, letarji</p></div>
+                        <div class="timeline-item stagger"><h4>3. Dissemine Hastalık</h4><p>Multi-organ tutulumu</p></div>
+                    </div>
+                    <div class="success-box" style="margin-top: 12px;">
+                        <h4>✅ Aktif lezyonda → SEZARYEN</h4>
+                        <p>36. haftadan supresif tedavi: Asiklovir veya Valasiklovir</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- DİĞER ENFEKSİYONLAR -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide green" data-anim="anim-zoom">
+            <span class="section-number">08</span>
+            <div class="section-icon">🌐</div>
+            <h2>Diğer Enfeksiyonlar</h2>
+            <p class="section-subtitle">Sifiliz, Parvovirus B19, Varicella, Listeria, HIV, HBV, GBS, ÜSE</p>
+        </div>
+
+        <!-- Konjenital Sifiliz -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">🟤</span> Konjenital Sifiliz</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Gebelikte Sifiliz</h3>
+                    <ul>
+                        <li><strong>Her trimesterde</strong> fetüse geçebilir</li>
+                        <li>Tedavisiz gebelerde fetal geçiş: <strong>%60-100</strong></li>
+                        <li>Erken sifilizde geçiş riski en yüksek</li>
+                    </ul>
+                    <div class="key-point" style="margin-top: 12px;">
+                        <h4>🔍 Tarama</h4>
+                        <p><strong>İlk prenatal vizitte ZORUNLU</strong><br>RPR/VDRL → TPHA/FTA-ABS</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Fetal Etkiler</h3>
+                    <div class="warning-box">
+                        <h4>⚠️ Konjenital Sifiliz</h4>
+                        <p><strong>Erken:</strong> Hepatosplenomegali, döküntü, rinit (snuffles), osteokondrit<br>
+                        <strong>Geç:</strong> Hutchinson dişleri, interstisyel keratit, sağırlık</p>
+                    </div>
+                    <div class="success-box">
+                        <h4>✅ Tedavi</h4>
+                        <p><strong>Benzatin Penisilin G</strong> 2.4 MÜ IM tek doz<br>Penisilin alerjisi: <strong>Desensitizasyon</strong> yapılmalı (gebelikte alternatif yok!)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parvovirus B19 -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🔴</span> Parvovirus B19</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Etiyoloji</h3>
+                    <ul>
+                        <li>Bulaş: Damlacık yoluyla</li>
+                        <li>"Eritema infeksiyozum" (5. hastalık)</li>
+                        <li>Yüzde "tokat atılmış" tarzda eritem</li>
+                        <li>Seronegatif gebede fetal geçiş: %17-33</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Fetal Etkiler</h3>
+                    <div class="warning-box">
+                        <h4>⚠️ Hidrops Fetalis</h4>
+                        <p>Virüs fetal eritrositlere tropizm gösterir →<br><strong>Ciddi fetal anemi → Hidrops fetalis</strong><br>Risk en yüksek: 13-20. hafta</p>
+                    </div>
+                    <div class="success-box">
+                        <h4>✅ Tanı &amp; Tedavi</h4>
+                        <p><strong>MCA Doppler</strong> ile fetal anemi takibi<br>Ciddi anemide: <strong>İntrauterin transfüzyon</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HIV Gebelik -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🔬</span> HIV ve Gebelik</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="pink">Vertikal Geçiş</h3>
+                    <ul>
+                        <li><strong>Anne-çocuk geçişi ÖNLENEBİLİR!</strong></li>
+                        <li>Müdahalesiz: %15-45</li>
+                        <li style="color: var(--accent-4);"><strong>Optimal tedavi ile: &lt;%1</strong></li>
+                    </ul>
+                    <div class="key-point">
+                        <h4>Bulaş Zamanlaması</h4>
+                        <p>İntrauterin: %5-10<br><strong>İntrapartum: %10-20 (en sık)</strong><br>Emzirme: %5-20</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">Yönetim</h3>
+                    <div class="success-box">
+                        <h4>Kombine ART (Tüm gebelik)</h4>
+                        <p>TDF/FTC + Dolutegravir</p>
+                    </div>
+                    <ul style="margin-top: 12px;">
+                        <li>VY &gt;1000 → IV Zidovudin + Elektif C/S (38. hf)</li>
+                        <li>VY &lt;1000 → Vaginal doğum OK</li>
+                    </ul>
+                    <div class="warning-box">
+                        <h4>🍼 Emzirme</h4>
+                        <p>Birçok gelişmiş ülkede <strong>formül mama tercih edilir</strong><br>VY baskılıysa kontrollü emzirme tartışmalı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hepatit B -->
+        <div class="slide content-slide" data-anim="anim-flip">
+            <h2><span class="emoji">🟡</span> Hepatit B ve Gebelik</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="gold">Bulaş ve Risk</h3>
+                    <ul>
+                        <li>HBeAg (+): <strong style="color: var(--accent-1);">%70-90</strong> perinatal bulaş</li>
+                        <li>HBeAg (-): %10-40</li>
+                        <li><strong style="color: var(--accent-1);">Kronikleşme: Yenidoğanda %90!</strong></li>
+                    </ul>
+                    <div class="key-point">
+                        <h4>🔍 Tarama</h4>
+                        <p><strong>Tüm gebelerde HBsAg</strong> — İlk vizitte ZORUNLU</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">Yönetim</h3>
+                    <div class="warning-box">
+                        <h4>Maternal (HBV DNA &gt;200.000 IU/mL)</h4>
+                        <p>Tenofovir (TDF) 28-32. haftadan</p>
+                    </div>
+                    <div class="success-box">
+                        <h4>Yenidoğan (Doğumda!)</h4>
+                        <p>→ <strong>HBIG</strong> 0.5 mL IM<br>→ <strong>HBV aşısı</strong> (ilk 12 saat!)</p>
+                    </div>
+                    <p style="color: var(--accent-4); margin-top: 12px; font-size: 1.05rem;">✅ C/S endikasyonu YOK | ✅ İmmünoprofilaksi sonrası emzirme güvenli</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GBS -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🔵</span> Grup B Streptokok (GBS)</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="blue">Epidemiyoloji</h3>
+                    <ul>
+                        <li><em>Streptococcus agalactiae</em></li>
+                        <li>Vajinal/rektal kolonizasyon: %10-30</li>
+                        <li><strong style="color: var(--accent-6);">En sık neonatal sepsis nedeni</strong></li>
+                    </ul>
+                    <div class="key-point" style="background: linear-gradient(135deg, rgba(0,180,216,0.12), rgba(0,119,182,0.12)); border-color: var(--accent-6);">
+                        <h4 style="color: var(--accent-6);">🔍 Tarama</h4>
+                        <p><strong>35-37. haftalarda</strong> vajinal ve rektal sürüntü kültürü</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">İntrapartum Profilaksi</h3>
+                    <div class="success-box">
+                        <h4>Endikasyonlar</h4>
+                        <p>✓ GBS kültür (+) | ✓ GBS bakteriürisi<br>✓ Önceki GBS hastalıklı bebek<br>✓ Kültür bilinmiyor + risk faktörü</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>💊 Antibiyotik</h4>
+                        <p><strong>1. seçenek:</strong> Penisilin G 5MÜ IV → 2.5MÜ/4saat<br><strong>Alerji:</strong> Klindamisin / Vankomisin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VARİCELLA -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🟣</span> Varicella (Suçiçeği) ve Gebelik</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="purple">Genel Bilgiler</h3>
+                    <ul>
+                        <li>Etken: <strong>Varicella-Zoster Virus</strong> (VZV)</li>
+                        <li>Bulaş: Damlacık + direkt temas (çok bulaşıcı!)</li>
+                        <li>İnkübasyon: 10-21 gün</li>
+                        <li>Erişkinlerde çocuklara göre <strong>daha ağır</strong></li>
+                        <li>Gebelerin %90-95'i bağışık (çocukluk çağı geçirme/aşı)</li>
+                    </ul>
+                    <div class="danger-box">
+                        <h4>⚠️ Maternal Komplikasyonlar</h4>
+                        <p><strong>Varicella pnömonisi</strong> — Gebelikte mortalite %10-20<br>
+                        3. trimesterde risk en yüksek<br>
+                        Tedavi: <strong>IV Asiklovir</strong> 10mg/kg, 8 saatte bir</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="pink">Fetal Etkiler</h3>
+                    <div class="warning-box">
+                        <h4>Konjenital Varicella Sendromu</h4>
+                        <p><strong>&lt;20 hafta:</strong> Risk %1-2<br>
+                        Cilt skarları (dermatom dağılımı)<br>
+                        Ekstremite hipoplazisi<br>
+                        Mikrosefali, kortikal atrofi<br>
+                        Göz anomalileri (korioretinit, katarakt)</p>
+                    </div>
+                    <div class="danger-box">
+                        <h4>Neonatal Varicella</h4>
+                        <p>Doğumdan <strong>5 gün önce - 2 gün sonra</strong> maternal enfeksiyon<br>
+                        → Ciddi neonatal varicella (%30 mortalite)<br>
+                        → <strong>VZIg + Asiklovir</strong> yenidoğana</p>
+                    </div>
+                    <div class="success-box">
+                        <h4>✅ Korunma</h4>
+                        <p>Gebelik öncesi aşılama (canlı aşı!)<br>Temaslı seronegatif gebe → <strong>VZIg 96 saat içinde</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- İNFLUENZA VE GEBELİK -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🤧</span> İnfluenza ve Gebelik</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="coral">Klinik ve Risk</h3>
+                    <ul>
+                        <li>Gebeler <strong>ağır influenza için yüksek risk grubu</strong></li>
+                        <li>Kardiyopulmoner değişiklikler + immünolojik adaptasyon</li>
+                        <li><strong>Pnömoni, ARDS</strong> riski artmış</li>
+                        <li>Hospitalizasyon ve mortalite oranı ↑</li>
+                    </ul>
+                    <div class="warning-box" style="margin-top: 12px;">
+                        <h4>⚠️ Fetal Etkiler</h4>
+                        <p>Preterm doğum riski ↑<br>
+                        Düşük doğum ağırlığı<br>
+                        Yüksek ateşte fetal kayıp riski<br>
+                        Ateş yönetimi: <strong>Parasetamol</strong></p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="green">Yönetim</h3>
+                    <div class="success-box">
+                        <h4>💊 Antiviral Tedavi</h4>
+                        <p><strong>Oseltamivir 75mg 2x1, 5 gün</strong><br>
+                        Tüm trimesterlerde güvenli<br>
+                        İlk <strong>48 saat</strong> içinde başlanması ideal<br>
+                        Geç kalınsa bile tedavi verilmeli!</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>🏥 Önemli Notlar</h4>
+                        <p>Hospitalizasyon eşiği gebelerde <strong>düşük tutulmalı</strong><br>
+                        Şüphe halinde test sonucu beklenmeden tedavi başla</p>
+                    </div>
+                    <div class="success-box" style="margin-top: 8px;">
+                        <h4>💉 Korunma</h4>
+                        <p><strong>İnaktif influenza aşısı</strong> — her trimesterde önerilir<br>
+                        Hem anneyi hem yenidoğanı korur (maternal antikorlar)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- LİSTERİA -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">🥩</span> Listeriosis ve Gebelik</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="coral">Etiyoloji ve Bulaş</h3>
+                    <ul>
+                        <li>Etken: <strong><em>Listeria monocytogenes</em></strong> (gram (+) basil)</li>
+                        <li><strong>Fakültatif hücre içi</strong> patojen</li>
+                        <li>Bulaş: <strong>Kontamine gıdalar</strong></li>
+                        <li style="padding-left: 36px;">Yumuşak peynirler (Brie, Camembert)</li>
+                        <li style="padding-left: 36px;">Hazır et ürünleri (sosis, salam, füme balık)</li>
+                        <li style="padding-left: 36px;">Pastörize edilmemiş süt</li>
+                        <li>Gebeler genel popülasyona göre <strong>20 kat</strong> daha duyarlı!</li>
+                    </ul>
+                    <div class="key-point">
+                        <h4>💡 Maternal Bulgular</h4>
+                        <p>Gripal sendrom, ateş, miyalji, GIS semptomları<br>
+                        <strong>%30 asemptomatik</strong> olabilir</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Fetal/Neonatal Etkiler ve Tedavi</h3>
+                    <div class="warning-box">
+                        <h4>⚠️ Obstetrik Komplikasyonlar</h4>
+                        <p><strong>Abortus</strong> (özellikle 2. trimester)<br>
+                        Ölü doğum, preterm doğum<br>
+                        Koryoamnionit<br>
+                        <strong>Granulomatosis infantisepticum</strong> (yaygın granülomlar)</p>
+                    </div>
+                    <div class="danger-box">
+                        <h4>Neonatal Listeriosis</h4>
+                        <p><strong>Erken başlangıç (&lt;7 gün):</strong> Sepsis, pnömoni, menenjit<br>
+                        <strong>Geç başlangıç (7-28 gün):</strong> Menenjit ağırlıklı<br>
+                        Mortalite: %20-30</p>
+                    </div>
+                    <div class="success-box">
+                        <h4>✅ Tedavi</h4>
+                        <p><strong>Ampisilin 6g/gün IV</strong> (± Gentamisin)<br>
+                        Penisilin alerjisi: TMP-SMX<br>
+                        Süre: En az 14 gün (menenjitte 21 gün)</p>
+                    </div>
+                    <div class="key-point" style="margin-top: 8px;">
+                        <p>🥗 <strong>Korunma:</strong> Riskli gıdalardan kaçınma, hijyen eğitimi, iyi pişirme</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ÜRİNER SİSTEM ENFEKSİYONLARI -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">🚿</span> Gebelikte Üriner Sistem Enfeksiyonları</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="blue">Epidemiyoloji ve Patofizyoloji</h3>
+                    <ul>
+                        <li><strong>En sık</strong> görülen gebelik enfeksiyonu</li>
+                        <li>Prevalans: <strong>%2-10</strong></li>
+                        <li>En sık etken: <strong><em>E. coli</em></strong> (%80-90)</li>
+                    </ul>
+                    <div class="key-point">
+                        <h4>🔬 Neden Gebelikte Artıyor?</h4>
+                        <p>• Progesteron → Üreter dilatasyonu + hipotoni<br>
+                        • Büyüyen uterus → Mekanik bası<br>
+                        • İdrar stazı ↑<br>
+                        • Glikozüri → Bakteri üremesi ↑</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="pink">Klinik Formlar</h3>
+                    <div class="timeline" style="padding-left: 28px;">
+                        <div class="timeline-item stagger" style="margin-bottom: 12px;">
+                            <h4>1. Asemptomatik Bakteriüri (ASB)</h4>
+                            <p>Semptom yok, kültürde ≥10⁵ CFU/mL<br>
+                            <strong>Tedavisiz %20-40 piyelonefrite ilerler!</strong><br>
+                            <span style="color: var(--accent-4);">→ İlk vizitte idrar kültürü ile tara</span></p>
+                        </div>
+                        <div class="timeline-item stagger" style="margin-bottom: 12px;">
+                            <h4>2. Akut Sistit</h4>
+                            <p>Dizüri, pollaküri, suprapubik ağrı<br>
+                            Ateş yok, sistemik bulgular minimal</p>
+                        </div>
+                        <div class="timeline-item stagger">
+                            <h4>3. Akut Piyelonefrit</h4>
+                            <p><strong>Yüksek ateş, flank ağrısı, CVAT (+)</strong><br>
+                            Bulantı/kusma, sepsis riski<br>
+                            <span style="color: var(--accent-coral);">→ Hospitalizasyon + IV antibiyotik</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÜSE Tedavi -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">💊</span> Gebelikte ÜSE — Tedavi</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="green">Tedavi Protokolleri</h3>
+                    <div class="table-container" style="font-size: 0.95rem;">
+                        <table>
+                            <thead><tr><th>Durum</th><th>Tedavi</th><th>Süre</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>ASB</strong></td><td>Amoksisilin 500mg 3x1<br>Sefaleksin 500mg 4x1<br>Nitrofurantoin 100mg 2x1</td><td>3-7 gün</td></tr>
+                                <tr><td><strong>Sistit</strong></td><td>Sefaleksin 500mg 4x1<br>Amoksisilin-klavulanat<br>Fosfomisin 3g tek doz</td><td>5-7 gün</td></tr>
+                                <tr><td><strong>Piyelonefrit</strong></td><td><strong>Seftriakson 1-2g IV/gün</strong><br>Ampisilin + Gentamisin<br>(Aminoglikozid dikkatli!)</td><td>10-14 gün<br>(IV → oral geçiş)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="coral">Komplikasyonlar &amp; İzlem</h3>
+                    <div class="danger-box">
+                        <h4>⚠️ Obstetrik Komplikasyonlar</h4>
+                        <p><strong>Preterm doğum</strong> riski 1.5-2x ↑<br>
+                        Düşük doğum ağırlığı<br>
+                        <strong>Tedavisiz ASB → %20-40 piyelonefrit!</strong></p>
+                    </div>
+                    <div class="success-box">
+                        <h4>✅ İzlem</h4>
+                        <p>Tedavi sonrası <strong>1-2 hafta</strong> kontrol kültürü<br>
+                        Tekrarlayan ÜSE → <strong>Supresif profilaksi</strong><br>
+                        (Nitrofurantoin 50-100mg/gece, doğuma kadar)</p>
+                    </div>
+                    <div class="key-point">
+                        <h4>💡 Hatırla</h4>
+                        <p>ASB taraması ilk prenatal vizitte <strong>ZORUNLU</strong><br>
+                        Tedavisiz bırakılmamalı — piyelonefrit ve preterm doğum riski!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- KORYOAMNİONİT + POSTPARTUM ENDOMETRİT -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-fade">
+            <h2><span class="emoji">🌡️</span> Koryoamnionit &amp; Postpartum Endometrit</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="coral">Koryoamnionit (İntraamniyal Enfeksiyon)</h3>
+                    <div class="danger-box">
+                        <h4>Tanı Kriterleri</h4>
+                        <p><strong>Maternal ateş</strong> (≥39°C tek ölçüm veya ≥38°C tekrar) + en az biri:<br>
+                        Maternal taşikardi | Fetal taşikardi<br>
+                        Pürülan servikal akıntı | Lökositoz</p>
+                    </div>
+                    <ul>
+                        <li><strong>Risk:</strong> Uzamış membran rüptürü, multipl vajinal muayene, GBS</li>
+                    </ul>
+                    <div class="success-box" style="margin-top: 8px;">
+                        <h4>Tedavi</h4>
+                        <p><strong>Ampisilin + Gentamisin IV</strong><br>
+                        Doğum geciktirilmez (C/S endikasyonu değil)<br>
+                        Komplikasyon: Neonatal sepsis, maternal sepsis</p>
+                    </div>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="purple">Postpartum Endometrit</h3>
+                    <ul>
+                        <li>C/S sonrası en sık (%5-10 elektif, %15-20 acil)</li>
+                        <li><strong>Bulgular:</strong> Ateş, uterin hassasiyet, kötü kokulu loşiya</li>
+                        <li>Polimikrobiyal (aerob + anaerob)</li>
+                    </ul>
+                    <div class="success-box" style="margin-top: 12px;">
+                        <h4>Tedavi</h4>
+                        <p><strong>Klindamisin 900mg IV/8saat + Gentamisin IV</strong><br>
+                        veya Ampisilin-Sulbaktam 3g IV/6saat<br>
+                        48 saat ateşsiz → IV kesilir<br>
+                        Oral geçiş genellikle gerekmez</p>
+                    </div>
+                    <div class="warning-box" style="margin-top: 8px;">
+                        <h4>Risk Faktörleri</h4>
+                        <p>Acil/uzamış C/S, uzamış doğum eylemi<br>
+                        Koryoamnionit, çoklu vajinal muayene<br>
+                        Membran rüptürü &gt;18 saat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- İLAÇ & AŞI GÜVENLİĞİ -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide gold" data-anim="anim-zoom">
+            <span class="section-number">09</span>
+            <div class="section-icon">💊</div>
+            <h2>İlaç ve Aşı Güvenliği</h2>
+            <p class="section-subtitle">Gebelikte Kullanım</p>
+        </div>
+
+        <!-- Antibiyotik -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">💊</span> Gebelikte Antibiyotik Güvenliği</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="background: var(--accent-4);">✅ Güvenli</th>
+                            <th style="background: var(--accent-3); color: #000;">⚠️ Dikkatli</th>
+                            <th style="background: var(--accent-1);">❌ Kontrendike</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Penisilinler</strong><br><small style="color: var(--text-muted);">Amoksisilin, Ampisilin</small></td><td><strong>Nitrofurantoin</strong><br><small style="color: var(--text-muted);">Genel olarak güvenli; term'e yakın ve G6PD'de dikkat</small></td><td><strong>Tetrasiklinler</strong><br><small style="color: var(--text-muted);">Diş/kemik anomalisi</small></td></tr>
+                        <tr><td><strong>Sefalosporinler</strong></td><td><strong>TMP-SMX</strong><br><small style="color: var(--text-muted);">1.trim: NTD</small></td><td><strong>Florokinolonlar</strong><br><small style="color: var(--text-muted);">Kıkırdak hasarı</small></td></tr>
+                        <tr><td><strong>Makrolidler</strong><br><small style="color: var(--text-muted);">Azitromisin, Eritromisin</small></td><td><strong>Metronidazol</strong><br><small style="color: var(--text-muted);">1.trim sonrası güvenli</small></td><td><strong>Aminoglikozidler</strong><br><small style="color: var(--text-muted);">Oto/nefrotoksisite</small></td></tr>
+                        <tr><td><strong>Fosfomisin</strong></td><td><strong>Klindamisin</strong></td><td><strong>Kloramfenikol</strong><br><small style="color: var(--text-muted);">Gri bebek sendromu</small></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Aşılama -->
+        <div class="slide content-slide" data-anim="anim-flip">
+            <h2><span class="emoji">💉</span> Gebelikte Aşılama</h2>
+            <div class="grid-3">
+                <div class="card card-animate" style="border-top: 4px solid var(--accent-4);">
+                    <h3 class="green">✅ Önerilen</h3>
+                    <ul>
+                        <li><strong>İnfluenza</strong> (her trimester)</li>
+                        <li><strong>Tdap</strong> (27-36. hafta)</li>
+                        <li><strong>COVID-19 mRNA</strong></li>
+                        <li><strong>RSV</strong> (32-36. hafta)</li>
+                    </ul>
+                </div>
+                <div class="card card-animate" style="border-top: 4px solid var(--accent-3);">
+                    <h3 class="gold">⚠️ Endike ise</h3>
+                    <ul>
+                        <li><strong>Hepatit B</strong></li>
+                        <li><strong>Hepatit A</strong></li>
+                        <li><strong>Pnömokok</strong></li>
+                        <li><strong>Meningokok</strong></li>
+                    </ul>
+                </div>
+                <div class="card card-animate" style="border-top: 4px solid var(--accent-1);">
+                    <h3 class="pink">❌ Kontrendike</h3>
+                    <ul>
+                        <li><strong>MMR</strong> (canlı)</li>
+                        <li><strong>Varicella</strong> (canlı)</li>
+                        <li><strong>BCG</strong> (canlı)</li>
+                        <li><strong>HPV</strong> (ertelenmeli)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="warning-box" style="margin-top: 16px;">
+                <h4>💡 Hatırlatma</h4>
+                <p><strong>Canlı aşılar</strong> gebelikte kontrendikedir. Aşı sonrası en az <strong>1 ay</strong> gebelikten kaçınılmalıdır.</p>
+            </div>
+        </div>
+
+        <!-- Prenatal Tarama Özeti -->
+        <div class="slide content-slide" data-anim="anim-slide-left">
+            <h2><span class="emoji">📋</span> Prenatal Enfeksiyon Tarama Özeti</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Enfeksiyon</th><th>Tarama Zamanı</th><th>Test</th><th>Not</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>HIV</strong></td><td>İlk vizit, 3.trim (yüksek risk)</td><td>HIV Ag/Ab</td><td><span class="badge badge-green">Rutin</span></td></tr>
+                        <tr><td><strong>Hepatit B</strong></td><td>İlk vizit</td><td>HBsAg</td><td><span class="badge badge-green">Rutin</span></td></tr>
+                        <tr><td><strong>Sifiliz</strong></td><td>İlk vizit, 3.trim (risk)</td><td>RPR/VDRL → TPHA</td><td><span class="badge badge-green">Rutin</span></td></tr>
+                        <tr><td><strong>Rubella</strong></td><td>İlk vizit</td><td>IgG</td><td>Bağışıklık kontrolü</td></tr>
+                        <tr><td><strong>GBS</strong></td><td>35-37. hafta</td><td>Kültür</td><td><span class="badge badge-green">Rutin</span></td></tr>
+                        <tr><td><strong>CMV, Toxo</strong></td><td>-</td><td>Seroloji</td><td><span class="badge badge-gold">Endike ise</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- KLİNİK VAKA -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up" style="justify-content: center;">
+            <h2><span class="emoji">📋</span> Klinik Vaka Çalışması</h2>
+            <div class="case-container" data-case-id="case1">
+                <div class="case-header">
+                    <div class="case-icon">👩‍⚕️</div>
+                    <div class="case-title">Vaka: 28 yaşında G2P1 gebe<small>Acil servise başvuru</small></div>
+                </div>
+                <div class="case-info">
+                    <div class="case-item"><div class="case-label">Gestasyonel Yaş</div><div class="case-value">10 hafta</div></div>
+                    <div class="case-item"><div class="case-label">Şikayet</div><div class="case-value">Lenfadenopati, halsizlik</div></div>
+                    <div class="case-item"><div class="case-label">Öykü</div><div class="case-value">Kedi sahiplenme (2 hf önce)</div></div>
+                    <div class="case-item"><div class="case-label">Seroloji</div><div class="case-value">Toxo IgM (+), IgG (+), düşük avidite</div></div>
+                </div>
+                <div class="case-question-box"><strong>Soru:</strong> Bu hastada yaklaşımınız ne olmalıdır?</div>
+                <button class="reveal-btn" onclick="revealCase('case1')">Cevabı Göster</button>
+                <div class="case-answer" id="answer-case1">
+                    <h4>✅ Doğru Yaklaşım</h4>
+                    <p><strong>1.</strong> Düşük avidite → Son 3-4 ay akut enfeksiyon<br>
+                    <strong>2.</strong> 1. trimester → Fetal geçiş düşük (%15) ama şiddet yüksek<br>
+                    <strong>3.</strong> Hemen <strong>Spiramisin 3x1g/gün</strong> başlanır<br>
+                    <strong>4.</strong> 18. haftadan sonra amniyosentez PCR planlanır<br>
+                    <strong>5.</strong> Fetal enfeksiyon doğrulanırsa → Pirimetamin + Sulfadiazin + Folinik asit</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VAKA 2: HSV GEBELİK -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-left" style="justify-content: center;">
+            <h2><span class="emoji">📋</span> Klinik Vaka — HSV &amp; Gebelik</h2>
+            <div class="case-container" data-case-id="case-hsv">
+                <div class="case-header">
+                    <div class="case-icon">🤰</div>
+                    <div class="case-title">Vaka: 30 yaşında G1P0 gebe<small>Doğum için hastaneye yatış</small></div>
+                </div>
+                <div class="case-info">
+                    <div class="case-item"><div class="case-label">Gestasyonel Yaş</div><div class="case-value">38 hafta</div></div>
+                    <div class="case-item"><div class="case-label">Öykü</div><div class="case-value">Rekürren genital herpes (yılda 3-4 atak)</div></div>
+                    <div class="case-item"><div class="case-label">Muayene</div><div class="case-value">Vulvada aktif vezikül + ülser lezyonları</div></div>
+                    <div class="case-item"><div class="case-label">Not</div><div class="case-value">Supresif tedavi almıyormuş</div></div>
+                </div>
+                <div class="case-question-box"><strong>Soru:</strong> Doğum şekli ne olmalı? Supresif tedavi verilmeli miydi? Yenidoğana yaklaşım?</div>
+                <button class="reveal-btn" onclick="revealCase('case-hsv')">Cevabı Göster</button>
+                <div class="case-answer" id="answer-case-hsv">
+                    <h4>✅ Cevap</h4>
+                    <p><strong>1.</strong> Aktif genital lezyon varlığında → <strong>SEZARYEN</strong> (neonatal herpes riski azaltmak için)<br>
+                    <strong>2.</strong> <strong>36. haftadan</strong> itibaren supresif tedavi başlanmalıydı: <strong>Asiklovir</strong> veya <strong>Valasiklovir</strong><br>
+                    <strong>3.</strong> Rekürren enfeksiyonda intrapartum bulaş riski düşük (%1-3) ama aktif lezyonda yine C/S<br>
+                    <strong>4.</strong> Yenidoğan: HSV kültürleri alınır, yakın izlem, semptom olursa <strong>IV Asiklovir</strong><br>
+                    <strong>5.</strong> Anne emzirebilir (meme lezyonu yoksa)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VAKA 3: HBV GEBELİK -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up" style="justify-content: center;">
+            <h2><span class="emoji">📋</span> Klinik Vaka — Hepatit B</h2>
+            <div class="case-container" data-case-id="case-hbv">
+                <div class="case-header">
+                    <div class="case-icon">🤰</div>
+                    <div class="case-title">Vaka: 26 yaşında G2P1 gebe<small>Rutin prenatal tarama</small></div>
+                </div>
+                <div class="case-info">
+                    <div class="case-item"><div class="case-label">Gestasyonel Yaş</div><div class="case-value">12 hafta</div></div>
+                    <div class="case-item"><div class="case-label">Tarama</div><div class="case-value">HBsAg (+), HBeAg (+)</div></div>
+                    <div class="case-item"><div class="case-label">Laboratuvar</div><div class="case-value">HBV DNA: 850.000 IU/mL, ALT: 28 U/L</div></div>
+                    <div class="case-item"><div class="case-label">Genel Durum</div><div class="case-value">Asemptomatik, karaciğer fonksiyonları normal</div></div>
+                </div>
+                <div class="case-question-box"><strong>Soru:</strong> Bu gebeye yaklaşımınız nasıl olmalı? Antiviral başlayacak mısınız? Doğum ve yenidoğan planı?</div>
+                <button class="reveal-btn" onclick="revealCase('case-hbv')">Cevabı Göster</button>
+                <div class="case-answer" id="answer-case-hbv">
+                    <h4>✅ Cevap</h4>
+                    <p><strong>1.</strong> HBeAg (+) + HBV DNA &gt;200.000 IU/mL → Yüksek bulaş riski (%70-90)<br>
+                    <strong>2.</strong> <strong>28-32. haftada Tenofovir (TDF)</strong> başlanır (vertikal geçişi azaltmak için)<br>
+                    <strong>3.</strong> ALT normal → Hepatit tedavisi değil, profilaksi amaçlı<br>
+                    <strong>4.</strong> Doğum şekli: <strong>Sezaryen endikasyonu YOK</strong> (obstetrik endikasyon yoksa vajinal)<br>
+                    <strong>5.</strong> Yenidoğan: Doğumda <strong>HBIG 0.5mL IM + HBV aşısı</strong> (ilk 12 saat!)<br>
+                    <strong>6.</strong> İmmünoprofilaksi sonrası <strong>emzirme güvenli</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VAKA 4: GBS -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-fade" style="justify-content: center;">
+            <h2><span class="emoji">📋</span> Klinik Vaka — GBS</h2>
+            <div class="case-container" data-case-id="case-gbs">
+                <div class="case-header">
+                    <div class="case-icon">🤰</div>
+                    <div class="case-title">Vaka: 34 yaşında G3P2 gebe<small>Doğumhaneye başvuru</small></div>
+                </div>
+                <div class="case-info">
+                    <div class="case-item"><div class="case-label">Gestasyonel Yaş</div><div class="case-value">39 hafta, aktif doğum eylemi</div></div>
+                    <div class="case-item"><div class="case-label">GBS Kültür</div><div class="case-value">36. haftada alınan kültür: GBS (+)</div></div>
+                    <div class="case-item"><div class="case-label">Membran</div><div class="case-value">Spontan membran rüptürü (2 saat önce)</div></div>
+                    <div class="case-item"><div class="case-label">Alerji</div><div class="case-value">Penisiline anafilaksi öyküsü</div></div>
+                </div>
+                <div class="case-question-box"><strong>Soru:</strong> İntrapartum antibiyotik profilaksisi verecek misiniz? Hangi ajanı tercih edersiniz?</div>
+                <button class="reveal-btn" onclick="revealCase('case-gbs')">Cevabı Göster</button>
+                <div class="case-answer" id="answer-case-gbs">
+                    <h4>✅ Cevap</h4>
+                    <p><strong>1.</strong> GBS kültür (+) → <strong>İntrapartum antibiyotik profilaksisi ZORUNLU</strong><br>
+                    <strong>2.</strong> Normal şartlarda: Penisilin G 5MU IV yükleme → 2.5MU/4saat<br>
+                    <strong>3.</strong> <strong>Anafilaksi öyküsü var</strong> → Penisilin/Ampisilin kontrendike<br>
+                    <strong>4.</strong> Antibiyogram sonucuna göre: <strong>Klindamisin 900mg IV/8saat</strong><br>
+                    <strong>5.</strong> Klindamisin direnci varsa → <strong>Vankomisin 1g IV/12saat</strong><br>
+                    <strong>6.</strong> Profilaksi doğuma kadar devam eder, ideal: doğumdan ≥4 saat önce</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VAKA 5: ÜSE -->
+        <!-- ============================================================ -->
+        <div class="slide content-slide" data-anim="anim-slide-up" style="justify-content: center;">
+            <h2><span class="emoji">📋</span> Klinik Vaka — Piyelonefrit</h2>
+            <div class="case-container" data-case-id="case-use">
+                <div class="case-header">
+                    <div class="case-icon">🤰</div>
+                    <div class="case-title">Vaka: 24 yaşında G1P0 gebe<small>Acil servise başvuru</small></div>
+                </div>
+                <div class="case-info">
+                    <div class="case-item"><div class="case-label">Gestasyonel Yaş</div><div class="case-value">28 hafta</div></div>
+                    <div class="case-item"><div class="case-label">Şikayet</div><div class="case-value">Yüksek ateş (39.2°C), sağ flank ağrısı, titreme</div></div>
+                    <div class="case-item"><div class="case-label">Muayene</div><div class="case-value">Sağ CVAT (+), taşikardi (110/dk)</div></div>
+                    <div class="case-item"><div class="case-label">Laboratuvar</div><div class="case-value">Lök: 18.000, CRP: 120, TİT: Piyüri + nitrit (+)</div></div>
+                </div>
+                <div class="case-question-box"><strong>Soru:</strong> Tanınız? Ayaktan mı yatarak mı tedavi? İdrar kültürü sonucunu bekleyecek misiniz?</div>
+                <button class="reveal-btn" onclick="revealCase('case-use')">Cevabı Göster</button>
+                <div class="case-answer" id="answer-case-use">
+                    <h4>✅ Cevap</h4>
+                    <p><strong>Tanı: Akut Piyelonefrit</strong><br>
+                    <strong>1.</strong> Yüksek ateş + flank ağrısı + CVAT (+) + piyüri = Piyelonefrit<br>
+                    <strong>2.</strong> Gebelikte piyelonefrit → <strong>HOSPİTALİZASYON</strong> (preterm doğum, sepsis riski)<br>
+                    <strong>3.</strong> İdrar kültürü AL ama sonucu BEKLEME → <strong>Ampirik IV antibiyotik hemen başla</strong><br>
+                    <strong>4.</strong> <strong>Seftriakson 1-2g IV/gün</strong> (veya Ampisilin + Gentamisin)<br>
+                    <strong>5.</strong> IV tedaviye 48 saat ateşsiz kalınca → Oral tedaviye geçiş (toplam 10-14 gün)<br>
+                    <strong>6.</strong> Tedavi sonrası kontrol kültürü + tekrarlayan ÜSE ise supresif profilaksi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ: HIV Gebelik -->
+        <div class="slide content-slide" data-anim="anim-fade" style="justify-content: center;">
+            <h2><span class="emoji">🧠</span> Quiz — HIV &amp; Gebelik</h2>
+            <div class="quiz-container" data-quiz-id="q6">
+                <div class="quiz-question"><span class="q-number">Q</span> HIV pozitif gebede viral yük &gt;1000 kopya/mL ise doğum şekli ne olmalıdır?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q6')" data-correct="false"><span class="option-letter">A</span><span>Normal vajinal doğum</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true, 'q6')" data-correct="true"><span class="option-letter">B</span><span>Elektif sezaryen (38. hafta)</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q6')" data-correct="false"><span class="option-letter">C</span><span>İndüklenmiş vajinal doğum</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false, 'q6')" data-correct="false"><span class="option-letter">D</span><span>Viral yükün önemi yoktur</span></div>
+                </div>
+                <div class="quiz-feedback" id="feedback-q6"></div>
+            </div>
+        </div>
+
+        <!-- QUIZ: D/Y Gebelik Enfeksiyon -->
+        <div class="slide content-slide" data-anim="anim-fade" style="justify-content: center;">
+            <h2><span class="emoji">✅</span> Doğru mu Yanlış mı? — Gebelik</h2>
+            <div class="quiz-container">
+                <div class="tf-statements">
+                    <div class="tf-row" id="tf-g1"><span class="tf-text">Gebelikte asemptomatik bakteriüri tedavisiz bırakılabilir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-g1')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-g1')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-g2"><span class="tf-text">Listeria enfeksiyonunda gebeler genel popülasyona göre 20 kat daha duyarlıdır.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-g2')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-g2')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-g3"><span class="tf-text">Varicella pnömonisi gebelikte benign seyirlidir.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-g3')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-g3')">Yanlış</button></div></div>
+                    <div class="tf-row" id="tf-g4"><span class="tf-text">HBsAg (+) gebelerde sezaryen endikasyonu vardır.</span><div class="tf-buttons"><button class="tf-btn" onclick="checkTF(this, true, 'tf-g4')">Doğru</button><button class="tf-btn" onclick="checkTF(this, false, 'tf-g4')">Yanlış</button></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ÖZET -->
+        <!-- ============================================================ -->
+        <div class="slide section-slide blue" data-anim="anim-zoom">
+            <span class="section-number">10</span>
+            <div class="section-icon">💎</div>
+            <h2>Özet &amp; Klinik Pearls</h2>
+        </div>
+
+        <!-- Altın Kurallar -->
+        <div class="slide content-slide" data-anim="anim-slide-up">
+            <h2><span class="emoji">💎</span> Klinik Pearls — Özet</h2>
+            <div class="grid-2">
+                <div class="card card-animate">
+                    <h3 class="teal">CYBH Altın Kuralları</h3>
+                    <ul>
+                        <li><strong>Asemptomatik ≠ enfeksiyonsuz</strong></li>
+                        <li>Ülser = Sifiliz, Herpes, Şankroid</li>
+                        <li>Akıntı/servisit-üretritte NAAT beklenemiyorsa → Gonore + Klamidya empirik tedavi</li>
+                        <li>Partner tedavisi = reenfeksiyon ↓</li>
+                        <li>Bir CYBH tanısı = Diğerleri için tarama!</li>
+                    </ul>
+                </div>
+                <div class="card card-animate">
+                    <h3 class="pink">Gebelik Anahtar Noktaları</h3>
+                    <ul>
+                        <li><strong>CMV:</strong> En sık konjenital enf., <em>periventriküler</em> kalsifikasyon</li>
+                        <li><strong>Toxo:</strong> <em>Yaygın</em> kalsifikasyon, korioretinit</li>
+                        <li><strong>Rubella:</strong> Sağırlık, katarakt, kardiyak defekt</li>
+                        <li><strong>HSV:</strong> Aktif lezyonda <em>C/S</em></li>
+                        <li><strong>GBS:</strong> <em>İntrapartum</em> antibiyotik profilaksisi</li>
+                        <li>HIV, HBV: Tedavi ile vertikal geçiş önlenebilir!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TEŞEKKÜR -->
+        <!-- ============================================================ -->
+        <div class="slide thank-slide" data-anim="anim-fade">
+            <h1>Teşekkürler</h1>
+            <p>Sorularınız için hazırım</p>
+            <div class="university-footer">
+                İzmir Demokrasi Üniversitesi Tıp Fakültesi<br>
+                Kadın Hastalıkları ve Doğum Anabilim Dalı<br>
+                Buca Seyfi Demirsoy EAH<br>
+                <strong>Uzm. Dr. Egehan Bilen</strong>
+            </div>
+            <div class="keyboard-hints">
+                <p>Klavye: <span>←</span> <span>→</span> Gezinme | <span>F</span> Tam ekran | <span>Home</span> Başa dön</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MINIMAP -->
+    <div class="minimap" id="minimap"></div>
+
+    <!-- NAVİGASYON -->
+    <div class="nav">
+        <button onclick="prevSlide()" title="Önceki slayt">◀</button>
+        <button onclick="nextSlide()" title="Sonraki slayt">▶</button>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress" id="progress"></div>
+
+    <!-- COUNTER -->
+    <div class="counter" id="counter">1 / ?</div>
+
+    <!-- CONFETTI -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <script>
+        // =============================================
+        // PARTICLE SYSTEM
+        // =============================================
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 20;
+
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.15;
+                this.speedY = (Math.random() - 0.5) * 0.15;
+                this.opacity = Math.random() * 0.15 + 0.05;
+                this.color = ['#ff6b9d','#7c5cff','#00d4aa','#f8b500','#00b4d8','#14b8a6'][Math.floor(Math.random()*6)];
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+                ctx.fillStyle = this.color; ctx.globalAlpha = this.opacity;
+                ctx.fill(); ctx.globalAlpha = 1;
+            }
+        }
+
+        function initParticles() { resizeCanvas(); particles = []; for (let i=0;i<PARTICLE_COUNT;i++) particles.push(new Particle()); }
+        function animateParticles() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(animateParticles); }
+        window.addEventListener('resize', resizeCanvas);
+        initParticles(); animateParticles();
+
+        // =============================================
+        // PRESENTATION ENGINE
+        // =============================================
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const animations = ['anim-fade','anim-slide-up','anim-slide-left','anim-zoom','anim-flip'];
+
+        function showSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            slides.forEach(s => s.classList.remove('active', ...animations));
+            currentSlide = index;
+            const slide = slides[currentSlide];
+            const anim = slide.dataset.anim || 'anim-fade';
+            slide.classList.add('active', anim);
+            updateProgress(); updateCounter(); updateMinimap();
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides-1) showSlide(currentSlide+1); }
+        function prevSlide() { if (currentSlide > 0) showSlide(currentSlide-1); }
+
+        function updateProgress() { document.getElementById('progress').style.width = ((currentSlide+1)/totalSlides*100)+'%'; }
+        function updateCounter() { document.getElementById('counter').textContent = `${currentSlide+1} / ${totalSlides}`; }
+
+        // =============================================
+        // MINIMAP
+        // =============================================
+        function buildMinimap() {
+            const minimap = document.getElementById('minimap'); minimap.innerHTML = '';
+            slides.forEach((slide, i) => {
+                const dot = document.createElement('div'); dot.className = 'minimap-dot';
+                if (slide.classList.contains('section-slide') || slide.classList.contains('title-slide') || slide.classList.contains('thank-slide')) dot.classList.add('section');
+                if (i === currentSlide) dot.classList.add('active');
+                dot.title = `Slayt ${i+1}`; dot.addEventListener('click', () => showSlide(i));
+                minimap.appendChild(dot);
+            });
+        }
+        function updateMinimap() { document.querySelectorAll('.minimap-dot').forEach((d,i) => d.classList.toggle('active', i===currentSlide)); }
+
+        // =============================================
+        // QUIZ — MULTIPLE CHOICE
+        // =============================================
+        const quizFeedbacks = {
+            q1: { correct: 'Doğru! Toxoplasmosis klasik triadı: Korioretinit, intrakranial kalsifikasyon ve hidrosefali.', incorrect: 'Yanlış. Doğru cevap: Korioretinit, intrakranial kalsifikasyon ve hidrosefali. (A seçeneği Rubella triadıdır)' },
+            'q-cybh1': { correct: 'Doğru! Köpüklü yeşil akıntı + çilek serviks = Trikomoniazis. Tedavi: Metronidazol.', incorrect: 'Yanlış. Köpüklü sarı-yeşil akıntı ve çilek serviks Trikomoniazis için patognomoniktir. Tedavi Metronidazoldur.' },
+            q6: { correct: 'Doğru! HIV pozitif gebede viral yük >1000 kopya/mL ise 38. haftada elektif sezaryen önerilir.', incorrect: 'Yanlış. Doğru cevap: Elektif sezaryen (38. hafta). VY >1000 ise vajinal doğum yapılmaz.' },
+            'q-geb1': { correct: 'Doğru! GBS profilaksisinde penisilin alerjisi yoksa Penisilin G IV ilk seçenektir.', incorrect: 'Yanlış. GBS intrapartum profilaksisinde ilk seçenek Penisilin G 5MU IV yükleme, ardından 2.5MU/4 saattir.' }
+        };
+
+        function checkAnswer(button, isCorrect, quizId) {
+            const container = button.closest('.quiz-container');
+            const options = container.querySelectorAll('.quiz-option');
+            const feedback = document.getElementById(`feedback-${quizId}`);
+            options.forEach(opt => { opt.classList.add('disabled'); if (opt.dataset.correct==='true') opt.classList.add('correct'); });
+            if (isCorrect) { button.classList.add('correct'); feedback.className='quiz-feedback show correct-fb'; feedback.innerHTML='✅ '+quizFeedbacks[quizId].correct; launchConfetti(); }
+            else { button.classList.add('incorrect'); feedback.className='quiz-feedback show incorrect-fb'; feedback.innerHTML='❌ '+quizFeedbacks[quizId].incorrect; }
+        }
+
+        // =============================================
+        // TRUE/FALSE
+        // =============================================
+        const tfAnswers = {
+            'tf-2a': { answer: true, explain: 'CMV canlı doğumların %0.5-2\'sini etkiler — en sık konjenital enfeksiyon.' },
+            'tf-2b': { answer: false, explain: 'Periventriküler kalsifikasyon CMV\'ye özgüdür. Rubella\'da kalsifikasyon beklenmez.' },
+            'tf-2c': { answer: true, explain: 'CRS\'nin en sık bulgusu sensorinöral işitme kaybıdır.' },
+            'tf-2d': { answer: false, explain: 'CMV\'de periventriküler, Toxoplasma\'da yaygın (diffüz) kalsifikasyon görülür.' },
+            'tf-c1': { answer: false, explain: 'Florokinolonlara direnç nedeniyle terk edilmiştir. Güncel tedavi: Seftriakson 500mg IM.' },
+            'tf-c2': { answer: true, explain: 'Primer sifilizde ağrısız şankr ve bilateral, ağrısız, sert LAP karakteristiktir.' },
+            'tf-c3': { answer: true, explain: 'PID vakalarının %50-65\'inde N. gonorrhoeae ve/veya C. trachomatis izole edilir.' },
+            'tf-c4': { answer: false, explain: 'Güncel kılavuzlarda doksisiklin daha yüksek kür oranı nedeniyle azitromisine tercih edilmektedir.' },
+            'tf-g1': { answer: false, explain: 'Gebelikte ASB tedavisiz bırakılırsa %20-40 piyelonefrite ilerler. Mutlaka tedavi edilmelidir.' },
+            'tf-g2': { answer: true, explain: 'Gebelerde hücresel immünite baskılanması nedeniyle Listeria\'ya 20 kat daha duyarlıdır.' },
+            'tf-g3': { answer: false, explain: 'Varicella pnömonisi gebelikte ciddi seyirlidir, mortalite %10-20\'ye çıkabilir.' },
+            'tf-g4': { answer: false, explain: 'HBsAg (+) gebelikte sezaryen endikasyonu yoktur. Yenidoğana HBIG + aşı uygulanır.' }
+        };
+
+        function checkTF(button, userAnswer, rowId) {
+            const row = document.getElementById(rowId);
+            const buttons = row.querySelectorAll('.tf-btn');
+            const correct = tfAnswers[rowId].answer;
+            const isCorrect = (userAnswer === correct);
+            buttons.forEach(btn => btn.classList.add('disabled'));
+            if (isCorrect) { button.classList.add('selected-correct'); row.classList.add('answered-correct'); }
+            else {
+                button.classList.add('selected-wrong'); row.classList.add('answered-wrong');
+                buttons.forEach(btn => { const btnVal = btn.textContent.trim()==='Doğru'; if (btnVal===correct) btn.classList.add('show-correct'); });
+            }
+            if (!row.querySelector('.tf-explain')) {
+                const exp = document.createElement('div'); exp.className='tf-explain';
+                const clr = isCorrect ? 'var(--accent-4)' : 'var(--accent-1)';
+                const icon = isCorrect ? '✅' : '❌';
+                exp.style.cssText='font-size:0.95rem;margin-top:8px;color:'+clr+';grid-column:1/-1;font-weight:500;';
+                exp.textContent = icon + ' ' + tfAnswers[rowId].explain; row.appendChild(exp);
+            }
+        }
+
+        // =============================================
+        // CASE STUDY
+        // =============================================
+        function revealCase(caseId) {
+            const answer = document.getElementById(`answer-${caseId}`);
+            if (answer) { answer.classList.add('show'); const btn=answer.previousElementSibling; if(btn&&btn.classList.contains('reveal-btn'))btn.style.display='none'; }
+        }
+
+        // =============================================
+        // CONFETTI
+        // =============================================
+        function launchConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#ff6b9d','#7c5cff','#00d4aa','#f8b500','#00b4d8','#ff8c42'];
+            for (let i=0;i<20;i++) {
+                const c = document.createElement('div'); c.classList.add('confetti');
+                c.style.left = Math.random()*100+'%';
+                c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+                c.style.width = (Math.random()*8+4)+'px'; c.style.height = (Math.random()*8+4)+'px';
+                c.style.animationDuration = (Math.random()*2+1.5)+'s';
+                c.style.animationDelay = (Math.random()*0.5)+'s';
+                container.appendChild(c);
+            }
+            setTimeout(() => { container.innerHTML=''; }, 4000);
+        }
+
+        // =============================================
+        // KEYBOARD NAV
+        // =============================================
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); nextSlide(); break;
+                case 'ArrowLeft': case 'PageUp': e.preventDefault(); prevSlide(); break;
+                case 'Home': e.preventDefault(); showSlide(0); break;
+                case 'End': e.preventDefault(); showSlide(totalSlides-1); break;
+                case 'f': case 'F': e.preventDefault(); toggleFullscreen(); break;
+                case 'Escape': if(document.fullscreenElement) document.exitFullscreen(); break;
+            }
+            if (e.key>='1'&&e.key<='9') { const n=parseInt(e.key); if(n<=totalSlides) showSlide(n-1); }
+        });
+
+        function toggleFullscreen() {
+            if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+            else document.exitFullscreen();
+        }
+
+        // =============================================
+        // TOUCH
+        // =============================================
+        let touchStartX=0, touchStartY=0;
+        document.addEventListener('touchstart', e => { touchStartX=e.touches[0].clientX; touchStartY=e.touches[0].clientY; }, {passive:true});
+        document.addEventListener('touchend', e => {
+            const dx=touchStartX-e.changedTouches[0].clientX, dy=touchStartY-e.changedTouches[0].clientY;
+            if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>50) { if(dx>0) nextSlide(); else prevSlide(); }
+        }, {passive:true});
+
+        // =============================================
+        // INIT
+        // =============================================
+        buildMinimap(); updateProgress();
+        const firstSlide = slides[0]; firstSlide.classList.add(firstSlide.dataset.anim||'anim-fade');
+    </script>
+</body>
+</html>
